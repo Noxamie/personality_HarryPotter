@@ -9,7 +9,8 @@
   "scripts": {
     "test": "vitest run --root .",
     "build": "tsc --noEmit && vite build && vite build --config legacy.vite.config.ts",
-    "dev": "vite"
+    "dev": "vite",
+    "publish-build": "npm run build && node mirror.mjs"
   },
   "repository": {
     "type": "git",
