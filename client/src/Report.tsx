@@ -1,3 +1,9 @@
+import { Radar } from "./Radar";
+import { Sorting, Sign } from "./Journey";
+import { sortHouse } from "./sorting";
+import images from "./images.json";
+import { base } from "./shared";
+import { magic } from "./engine";
 import { useEffect, useMemo, useState } from "react";
 import {
   arche,
@@ -34,78 +40,6 @@ function Count({ value }: { value: number }) {
   }, [value]);
   return <strong>{x.toFixed(1)}%</strong>;
 }
-function Radar({ vectors, names }: { vectors: Vector[]; names: string[] }) {
-  const { t } = useLang(),
-    axes = [
-      t("Мышление", "Thinking"),
-      t("Власть", "Power"),
-      t("Ценности", "Values"),
-      t("Отношения", "Bonds"),
-      t("Давление", "Pressure"),
-    ];
-  const data = vectors.map((v) =>
-    axes.map((_, j) =>
-      mean(v.slice(groups[j], groups[j + 1]).filter((x) => x !== null)),
-    ),
-  );
-  const pts = (v: number[]) =>
-    v
-      .map((r, j) =>
-        [
-          120 + Math.sin(j * Math.PI * 0.4) * r,
-          120 - Math.cos(j * Math.PI * 0.4) * r,
-        ].join(","),
-      )
-      .join(" ");
-  return (
-    <div className="radar">
-      <svg viewBox="0 0 240 240" role="img" aria-label={axes.join(", ")}>
-        {[25, 50, 75, 100].map((r) => (
-          <polygon
-            key={r}
-            points={pts(axes.map(() => r))}
-            fill="none"
-            stroke="#887b68"
-            strokeWidth=".5"
-          />
-        ))}
-        {data.map(
-          (v, i) =>
-            v.every(isFinite) && (
-              <polygon
-                key={i}
-                points={pts(v)}
-                fillOpacity=".15"
-                strokeWidth="2"
-                fill={["var(--gold)", "#89d1d0", "#fa988b"][i]}
-                stroke={["var(--gold)", "#89d1d0", "#fa988b"][i]}
-              />
-            ),
-        )}
-      </svg>
-      <div>
-        {names.map((x, i) => (
-          <p
-            key={i}
-            style={{ color: ["var(--gold)", "#89d1d0", "#fa988b"][i] }}
-          >
-            ◆ {x}
-          </p>
-        ))}
-        {axes.map((x, i) => (
-          <div key={i} className="line">
-            {x}
-            <b>
-              {data
-                .map((v) => (isFinite(v[i]) ? number(v[i]) : "—"))
-                .join(" / ")}
-            </b>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 export default function Report({
   run,
   reset,
@@ -113,22 +47,44 @@ export default function Report({
   run: Run;
   reset: () => void;
 }) {
-  const { t, l, canon, go } = useLang(),
-    { a, n, version = "1.0" } = run,
+  const { t, l, canon, go, pref } = useLang(),
+    { a, n, version = "2.0" } = run,
     p = useMemo(() => compute(n, a, -1, version), [run]),
     v = p.v,
-    top = useMemo(() => rank(p), [p]),
-    [c, other] = top,
-    st = useMemo(() => steady(n, a, version), [run]),
+    hat = sortHouse(p, pref),
+    path = magic(v, l),
+    top = useMemo(() => (n === 20 ? [] : rank(p)), [p]),
+    st = useMemo(() => (n === 20 ? 0 : steady(n, a, version)), [run]);
+  const [tab, open] = useState(0),
+    [book, set] = useState(0),
+    [selected, choose] = useState<number | null>(null),
+    [full, show] = useState(false);
+  if (n === 20)
+    return (
+      <main className="narrow report">
+        <div className="cover">
+          <Sign id={hat.final.id} />
+          <h2>Sorting Ceremony</h2>
+          {hat.ready && <h3>{hat.final.name[l]}</h3>}
+        </div>
+        <Sorting hat={hat} profile={p} />
+        <p>
+          {t(
+            "Авторская интерпретация без клинической валидации.",
+            "Literary interpretation without clinical validation.",
+          )}
+        </p>
+        {hat.ready && <Export top={[]} arch="" hat={hat} path={path} />}
+        <button onClick={reset}>{t("Пройти заново", "Start again")}</button>
+      </main>
+    );
+  const [c, other] = top,
     ar = arche(v),
     arch = ar[0]?.name[l] || "—",
     near = matches(v, c.v),
     mix = c.score - other.score < 2;
-  const [tab, open] = useState(0),
-    [book, set] = useState(0),
-    [id, choose] = useState(other.id),
-    second = top.find((x) => x.id === id)!,
-    [full, show] = useState(false);
+  const id = selected ?? other.id,
+    second = top.find((x) => x.id === id)!;
   const rules = insights(v, l),
     qs = list(n, version),
     why = near.filter((x) => x.d <= 15).slice(0, 5),
@@ -141,7 +97,9 @@ export default function Report({
       t("Портрет", "Portrait"),
       t("Теневая сторона", "Dark Side"),
       t("Отношения", "Relationships"),
-      t("В Хогвартсе", "At Hogwarts"),
+      t("Выбор", "The Choice"),
+      t("Мышление", "The Mind"),
+      t("Магический путь", "The Magical Path"),
     ];
   const cited = new Set<number>();
   function evidence(i: number) {
@@ -155,7 +113,9 @@ export default function Report({
       <p className="muted">
         {q.q[l]} →{" "}
         {b.length === 3
-          ? b.map((j) => q.options[j][l]).join(" › ")
+          ? q.kind === "extremes"
+            ? "+ " + q.options[b[0]][l] + " / − " + q.options[b[2]][l]
+            : b.map((j) => q.options[j][l]).join(" › ")
           : q.options.length
             ? b[0] === 0
               ? labels(l)[2]
@@ -170,7 +130,7 @@ export default function Report({
         <b>
           {traits[i][l]}　{number(v[i])} / {c.v[i]}
         </b>
-        <p>{readAxis(v, i, l)}</p>
+        {Math.abs(v[i]! - 50) > 12 && <p>{readAxis(v, i, l)}</p>}
         {c.limited && (
           <small>
             {c.rel[i] < 0.55
@@ -191,13 +151,18 @@ export default function Report({
     ));
   const axes = (ids: number[]) =>
     ids
-      .filter((i) => v[i] !== null && ![...why, ...far].some((x) => x.i === i))
+      .filter(
+        (i) =>
+          v[i] !== null &&
+          Math.abs(v[i]! - 50) > 12 &&
+          ![...why, ...far].some((x) => x.i === i),
+      )
       .map((i) => (
         <p key={i}>
           <b>
             {traits[i][l]} · {number(v[i])}
-          </b>
-          　{readAxis(v, i, l)}
+          </b>{" "}
+          {readAxis(v, i, l)}
         </p>
       ));
   const edge = near
@@ -267,12 +232,36 @@ export default function Report({
     "#ddd",
     "#f6bd92",
     "#ddd",
+    "#aab9ea",
+    "#efb96c",
+    "#c1e8ab",
+    "#bda2ee",
   ];
   return (
     <main
       className="report"
-      style={{ "--tone": colors[c.id] } as React.CSSProperties}
+      style={
+        {
+          "--tone": colors[c.id],
+          "--room": "url(" + base + "room" + images[c.id].room + ".webp)",
+        } as React.CSSProperties
+      }
     >
+      <div className="cover">
+        <small>HOGWARTS · THE MIRROR WITHIN · 2.0</small>
+        <h2>{c.name[l]}</h2>
+        <Pic c={c} lazy={false} />
+        <h3>
+          {c.score.toFixed(1)}% · {arch}
+        </h3>
+        {hat.ready && <h3>{hat.final.name[l]}</h3>}
+        <p>
+          {t(
+            "Художественная интерпретация · литературный тест без клинической валидации",
+            "Artistic interpretation · literary test without clinical validation",
+          )}
+        </p>
+      </div>
       <section className="wrap split portrait">
         <Pic c={c} lazy={false} />
         <article>
@@ -280,6 +269,21 @@ export default function Report({
           <h2>{c.name[l]}</h2>
           <Count value={c.score} />
           <h3>{arch}</h3>
+          <p>{c.intro[l]}</p>
+          <a
+            className="source noPrint"
+            href={images[c.id].source}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t("Официальная карточка · спойлеры", "Official file · spoilers")} ↗
+          </a>
+          <br />
+          {hat.ready && (
+            <a href="#hat">
+              {hat.final.name[l]} · {hat.final.score.toFixed(1)}%
+            </a>
+          )}
           <p>
             {standout
               ? t("Близкая черта", "Shared tendency") +
@@ -301,7 +305,7 @@ export default function Report({
                 "О герое известно немного. Это предположительная интерпретация по доступным шкалам.",
                 "Evidence is limited. This is a tentative reading of the comparable traits.",
               )}{" "}
-              {c.overlap}/32
+              {c.overlap}/36
             </p>
           )}
           <small>
@@ -319,7 +323,7 @@ export default function Report({
             onClick={() => {
               show(true);
               setTimeout(
-                () => document.getElementById("details")?.scrollIntoView(),
+                () => document.querySelector(".tabs")?.scrollIntoView(),
                 50,
               );
             }}
@@ -365,6 +369,32 @@ export default function Report({
             )}
           </p>
         )}
+        <div className="noPrint shortlist">
+          <small>{t("Пять ближайших отражений", "Five closest mirrors")}</small>
+          {top
+            .filter((x) => x.eligible)
+            .slice(0, 5)
+            .map((x) => (
+              <button
+                key={x.id}
+                onClick={() => {
+                  show(true);
+                  choose(x.id === c.id ? other.id : x.id);
+                  setTimeout(
+                    () =>
+                      document
+                        .querySelector(".radar")
+                        ?.scrollIntoView({ block: "center" }),
+                    60,
+                  );
+                }}
+              >
+                <Pic c={x} />
+                <span>{x.name[l]}</span> <b>{x.score.toFixed(1)}%</b>
+              </button>
+            ))}
+        </div>
+        <Sorting hat={hat} profile={p} />
         <div className={full ? "" : "summaryOnly"}>
           <div className="line tabs noPrint">
             {sides.map((s, i) => (
@@ -380,7 +410,7 @@ export default function Report({
                 [
                   <>
                     <p>
-                      {c.intro[l]} {canon && c.canon[l]}
+                      {c.bio[l]} {canon && c.canon[l]}
                     </p>
                     <h3>{t("Почему именно ты", "Why this match")}</h3>
                     <p>
@@ -389,7 +419,7 @@ export default function Report({
                         "Closest dimensions. Your score first, literary estimate second.",
                       )}
                     </p>
-                    {[3, 29, 30, 31, 32, 34, 37].includes(c.id) && (
+                    {[3, 29, 30, 31, 32, 34, 37, 38, 41].includes(c.id) && (
                       <p>
                         {t(
                           "Сходство в способе принимать решения не говорит о жестокости, отношении к власти или выборе допустимых средств. У каждой из этих тем свои основания.",
@@ -427,10 +457,10 @@ export default function Report({
                         )}
                       </p>
                     )}
-                    {axes([8, 15, 18, 22, 27, 30])}
+                    {axes([8, 22, 27, 28])}
                   </>,
                   <>
-                    {axes([13, 19, 21, 23, 24, 25, 26])}
+                    {axes([13, 19, 21, 23, 24, 25, 26, 34])}
                     {evidence(23)}
                     {evidence(25)}
                   </>,
@@ -476,14 +506,51 @@ export default function Report({
                       "Когда правила сталкиваются, ты оцениваешь цену каждого выхода для тех, кто рядом.",
                       "When rules collide you weigh each outcome for nearby allies.",
                     )}
-                    {axes([5, 9, 16, 17, 29, 31])}
+                    {axes([5, 9, 14, 15, 16, 17, 18, 20, 31, 35])}
+                  </>,
+                  <>
+                    {axes([0, 1, 2, 3, 4, 6, 29, 30, 32, 33])}
+                    {evidence(32)}
+                    {evidence(33)}
+                    {a[55] && (
+                      <p>
+                        {t("После ошибки", "After an error")} ·{" "}
+                        {labels(l)[a[55][0] + 2]} —{" "}
+                        {qs.find((q) => q.id === 55)?.q[l]}
+                      </p>
+                    )}
+                  </>,
+                  <>
+                    <p>
+                      {t(
+                        "Творческая интерпретация. Официальное распределение Wizarding World с ней не связано.",
+                        "Creative interpretation, unaffiliated with official Wizarding World sorting.",
+                      )}
+                    </p>
+                    {path.map((value, j) => (
+                      <p key={j}>
+                        <b>
+                          {
+                            [
+                              t("Предмет", "Subject"),
+                              t("Стиль магии", "Magic"),
+                              t("Роль", "Role"),
+                              t("Патронус", "Patronus"),
+                              t("Палочка", "Wand"),
+                              t("Боггарт", "Boggart"),
+                            ][j]
+                          }
+                        </b>{" "}
+                        · {value}
+                      </p>
+                    ))}
                   </>,
                 ][i]
               }
             </div>
           ))}
           <h3>{t("Внутренний компас", "Inner compass")}</h3>
-          {axes([0, 1, 2, 3, 4, 6, 7, 10, 11, 12, 14, 20, 28])}
+          {axes([7, 10, 11, 12])}
           {p.bins.some((b) => Math.max(...b) - Math.min(...b) >= 75) && (
             <p>
               {t(
@@ -530,6 +597,21 @@ export default function Report({
               ))}
             </select>
           </div>
+          <div className="comparePics">
+            <Pic c={c} />
+            <Pic c={second} />
+          </div>
+          <p>{second.intro[l]}</p>
+          {matches(v, second.v)
+            .slice(-2)
+            .reverse()
+            .filter((x) => x.d >= 15)
+            .map((x) => (
+              <p key={x.i}>
+                {traits[x.i][l]} · {number(v[x.i])} / {second.v[x.i]}.{" "}
+                {readAxis(v, x.i, l)}
+              </p>
+            ))}
           <Radar
             vectors={[v, c.v, second.v].map((vec) =>
               vec.map((x, i) =>
@@ -547,7 +629,7 @@ export default function Report({
             )}
           </p>
           <details>
-            <summary>{t("Все 32 шкалы", "All 32 dimensions")}</summary>
+            <summary>{t("Все 36 шкалы", "All 36 dimensions")}</summary>
             {traits.map((x, i) => (
               <article key={i}>
                 <div className="line">
@@ -570,7 +652,7 @@ export default function Report({
           {traits.slice(13, 21).map((x, i) => (
             <div key={i}>
               {x[l]} · {number(v[i + 13])}
-              <progress max="100" value={v[i + 13] || 0} />
+              <progress max="2.0" value={v[i + 13] || 0} />
             </div>
           ))}
           <h3>{t("Архетипы", "Archetypes")}</h3>
@@ -583,10 +665,10 @@ export default function Report({
           {ar.map((x) => (
             <div key={x.name[0]}>
               {x.name[l]} · {number(x.score)}
-              <progress max="100" value={x.score} />
+              <progress max="2.0" value={x.score} />
             </div>
           ))}
-          <h2>{t("Твои отражения", "Your reflections")}</h2>
+          <h2>{t("Другие отражения", "Other mirrors")}</h2>
           <div className="noPrint">
             <Filter book={book} set={set} />
           </div>
@@ -595,7 +677,7 @@ export default function Report({
               key={x.id}
               className={"rank " + (book && book !== x.book ? "printOnly" : "")}
             >
-              <Pic c={x} lazy={false} />
+              <Pic c={x} />
               <div>
                 <b>
                   {x.eligible ? j + 1 + ". " : ""}
@@ -604,13 +686,23 @@ export default function Report({
                     ? x.score.toFixed(1) + "%"
                     : t("Не хватает ответов", "Insufficient coverage")}
                 </b>
+                {j === top.filter((z) => z.eligible).length - 3 && (
+                  <small>
+                    {" "}
+                    ·{" "}
+                    {t(
+                      "Три наиболее далёких профиля",
+                      "Three most distant profiles",
+                    )}
+                  </small>
+                )}
                 {x.limited && (
                   <div className="muted">
                     {t("Ограниченные сведения", "Limited evidence")} ·{" "}
                     {x.overlap}/{x.known} {t("известных шкал", "known axes")}
                   </div>
                 )}
-                {x.eligible && <progress max="100" value={x.score} />}
+                {x.eligible && <progress max="2.0" value={x.score} />}
                 {j < 5 && (
                   <p>
                     {j > 1 && x.intro[l]}{" "}
@@ -645,7 +737,7 @@ export default function Report({
             </article>
           ))}
         </div>
-        <Export top={top} arch={arch} />
+        <Export top={top} arch={arch} hat={hat} path={path} />
         <div className="noPrint">
           <button onClick={reset}>{t("Пройти заново", "Start again")}</button>
           <button onClick={() => go("method")}>

@@ -2,257 +2,289 @@
   [
     "Анализ",
     "Analysis",
-    "Ты быстрее схватываешь целое по первому впечатлению.",
-    "You grasp the whole through first impressions.",
-    "Ты проверяешь впечатление, раскладывая задачу на части.",
-    "You test impressions by breaking problems into parts."
+    "Внутреннего ощущения может хватить для первого вывода.",
+    "A hunch can support your first conclusion.",
+    "Ты ищешь причинную связь даже между знакомыми событиями.",
+    "You trace causes even in familiar events."
   ],
   [
     "Стратегия",
     "Strategy",
-    "Тебе проще увидеть следующий шаг в движении.",
-    "Your next step becomes clear in motion.",
-    "Ты заранее продумываешь несколько ходов и оставляешь путь назад.",
-    "You think several moves ahead and leave a way back."
+    "Ты решаешь, как продолжить, увидев первый отклик.",
+    "You choose your next move after seeing a response.",
+    "Ты прикидываешь и следующий ход собеседника.",
+    "You anticipate the other person’s next move."
   ],
   [
     "Импровизация",
     "Improvisation",
-    "Знакомый метод освобождает внимание для деталей.",
-    "A familiar method frees attention for details.",
-    "Ты находишь применение даже тому, что случайно оказалось под рукой.",
-    "You find uses for whatever happens to be available."
+    "При потере привычного средства ты предпочитаешь сделать паузу.",
+    "When a familiar tool fails you prefer a pause.",
+    "Пропажа нужной вещи может подсказать тебе неожиданную замену.",
+    "A missing tool can prompt an unexpected substitute."
   ],
   [
     "Креативность",
     "Creativity",
-    "Ты охотнее оттачиваешь работающий образец.",
-    "You prefer to refine a working model.",
-    "Тебе интересно соединять идеи из далёких друг от друга областей.",
-    "You enjoy connecting ideas from distant fields."
+    "Тебе интереснее сохранить исходную идею и довести её до конца.",
+    "You favour bringing an original plan to completion.",
+    "Пробел в чужой истории для тебя повод сочинить свою.",
+    "A gap in a story invites you to invent your own."
   ],
   [
     "Наблюдательность",
     "Observation",
-    "Ты удерживаешь главное, пропуская часть мелких сигналов.",
-    "You keep the big picture while filtering small signals.",
-    "Ты замечаешь смену тона раньше, чем собеседник объяснит причину.",
-    "You notice a shift in tone before hearing its cause."
+    "В воспоминаниях для тебя важнее общий смысл события.",
+    "You value the overall meaning of a memory.",
+    "Ты ищешь следы истории в мелких подробностях.",
+    "You look for traces of history in small details."
   ],
   [
-    "Риск",
-    "Risk",
-    "Тебе важно ограничить возможный ущерб до старта.",
-    "You limit potential losses before starting.",
-    "Ради редкой возможности ты допускаешь ощутимую потерю.",
-    "You accept tangible loss for a rare opportunity."
+    "Смелость",
+    "Courage",
+    "Когда страшно, ты предпочитаешь подготовиться.",
+    "Fear encourages you to prepare.",
+    "Встреча со страхом сама по себе может стать твоей целью.",
+    "Facing fear can be a goal in itself."
   ],
   [
     "Горизонт планирования",
     "Long horizon",
-    "Ближайшая отдача помогает тебе сохранять запал.",
-    "Quick returns keep you going.",
-    "Ты можешь долго работать ради результата, который пока видишь только ты.",
-    "You work for distant results only you can see."
+    "Гораздо легче вкладываться в дело с обозримым итогом.",
+    "A visible finish makes commitment easier.",
+    "Ты готов начать то, что завершит кто-то после тебя.",
+    "You can begin something another generation will finish."
   ],
   [
     "Амбиции",
     "Ambition",
-    "Ты определяешь достаточный уровень и бережёшь время за его пределами.",
-    "You define enough and protect time beyond it.",
-    "Достигнутая цель часто становится для тебя стартовой отметкой.",
-    "A goal reached often becomes your next starting line."
+    "Тебе не обязательно побеждать, чтобы занятие имело смысл.",
+    "A pursuit can matter without winning.",
+    "Сильные соперники могут сделать цель ещё желаннее.",
+    "Strong rivals can make a goal more desirable."
   ],
   [
     "Контроль",
     "Control",
-    "Ты легко отдаёшь другим право выбрать способ работы.",
-    "You readily let others choose how to work.",
-    "Тебе спокойнее видеть, кто и за какую часть отвечает.",
-    "You relax when ownership is clear."
+    "Делегировать для тебя может означать и отказ от последнего слова.",
+    "Delegation may include giving up the final say.",
+    "Ты хочешь знать, кто сможет изменить правила после твоего решения.",
+    "You want to know who can change the terms afterwards."
   ],
   [
     "Независимость",
     "Independence",
-    "Общее решение даёт тебе устойчивую точку опоры.",
-    "A shared decision gives you solid footing.",
-    "Ты сохраняешь право последнего слова в вопросах собственной жизни.",
-    "You keep the last word on your own life."
+    "При серьёзном выборе тебе важна опора на общее мнение.",
+    "Consensus helps anchor important choices.",
+    "Чужой совет ты предпочитаешь проверять личным опытом.",
+    "You test advice against personal experience."
   ],
   [
     "Лидерство",
     "Leadership",
-    "Тебе комфортно влиять через своё мастерство изнутри команды.",
-    "You influence the team through expertise.",
-    "Когда роли размыты, ты берёшь ответственность за направление группы.",
-    "When roles blur you take responsibility for direction."
+    "Тебе ближе конкретная роль в уже собранной команде.",
+    "You prefer a specific role in an established team.",
+    "Ты охотно определяешь цель, вокруг которой соберутся другие.",
+    "You like setting a goal that gathers people together."
   ],
   [
     "Уважение к авторитету",
     "Deference",
-    "Ты просишь доводы независимо от должности говорящего.",
-    "You ask for reasons regardless of rank.",
-    "Опыт человека в должности для тебя весомый довод.",
-    "Experience in office carries weight for you."
+    "Тебе мало того, что метод одобрил опытный наставник.",
+    "A mentor’s endorsement alone carries little weight.",
+    "Ты даёшь проверенному наставнику время убедить тебя.",
+    "You allow a proven mentor time to persuade you."
   ],
   [
     "Признание",
     "Recognition",
-    "Твой внутренний критерий успеха мало зависит от аплодисментов.",
-    "Your measure of success needs little applause.",
-    "Тебе важно, чтобы окружающие могли назвать твой конкретный вклад.",
-    "You want others to name your contribution."
+    "Тебе проще оставить своё участие за кадром.",
+    "You are comfortable staying behind the scenes.",
+    "Важно, чтобы с итогом связали и твоё имя.",
+    "You want your name associated with the outcome."
   ],
   [
     "Эмпатия",
     "Empathy",
-    "Ты предпочитаешь прямо спросить о чувствах, прежде чем строить догадки.",
-    "You ask about feelings before guessing.",
-    "Ты стараешься увидеть спор глазами второй стороны.",
-    "You try to see a dispute through the other person’s eyes."
+    "Ты чаще обращаешься к внешним обстоятельствам спора.",
+    "You focus on the external circumstances of a dispute.",
+    "Ты представляешь, как твои слова прозвучат для другого.",
+    "You imagine how your words will land."
   ],
   [
     "Справедливость",
     "Fairness",
-    "Ты легче допускаешь разные условия для разных историй.",
-    "You allow different terms for different histories.",
-    "Тебя задевает, когда одинаковый труд оценивают по разным меркам.",
-    "Unequal standards for equal work bother you."
+    "Для тебя нет ничего странного в разных условиях для разных людей.",
+    "Different terms for different people can feel natural.",
+    "Ты проверяешь, получил ли каждый сопоставимый шанс.",
+    "You check whether everyone had a comparable chance."
   ],
   [
     "Принципиальность",
     "Conviction",
-    "Тебе проще пересмотреть личное правило ради обстоятельств.",
-    "You revise personal rules as circumstances shift.",
-    "Даже без свидетелей тебе важно следовать данному себе слову.",
-    "Private commitments matter even without witnesses."
+    "Ты можешь пересмотреть своё правило при появлении новых фактов.",
+    "New facts can lead you to revise a personal rule.",
+    "Личная граница остаётся для тебя значимой даже без контроля извне.",
+    "Your boundaries hold even without oversight."
   ],
   [
     "Прагматизм",
     "Pragmatism",
-    "Ты оставляешь место замыслу без немедленной пользы.",
-    "You make space for ideas without immediate utility.",
-    "Проверкой идеи для тебя служит её результат на практике.",
-    "You judge ideas by practical outcomes."
+    "Тебя может увлечь дело с неясной отдачей.",
+    "You may pursue an idea with uncertain practical value.",
+    "Тебе важно найти решение, которое уже сегодня можно использовать.",
+    "You seek a solution people can use today."
   ],
   [
     "Самопожертвование",
     "Sacrifice",
-    "Ты стараешься помогать в пределах имеющихся сил.",
-    "You help within the limits of your resources.",
-    "Ты можешь отодвинуть собственную важную цель ради другого.",
-    "You may set aside an important goal for someone else."
+    "При помощи другим ты стараешься сохранить собственные возможности.",
+    "When helping you try to protect your own opportunities.",
+    "Тебе бывает легче принять потерю на себя, чем видеть её у близкого.",
+    "You may prefer bearing a loss to watching a loved one bear it."
   ],
   [
     "Инструментальность",
     "Instrumental focus",
-    "Ты учитываешь желание участника даже ценой скорости.",
-    "You honor preferences even at a cost in speed.",
-    "Ты быстро видишь, чьи способности можно направить на общую задачу.",
-    "You quickly see whose abilities can serve a goal."
+    "Полезные связи редко определяют твой выбор союзника.",
+    "Connections rarely determine your choice of ally.",
+    "Знакомясь с человеком, ты замечаешь, какие двери он может открыть.",
+    "You notice what doors a new acquaintance could open."
   ],
   [
     "Сострадание",
     "Compassion",
-    "Ты оставляешь человеку пространство самому попросить о помощи.",
-    "You leave room for someone to ask for help.",
-    "Чужая растерянность побуждает тебя предложить конкретную помощь.",
-    "Another person’s distress moves you to offer practical help."
+    "Тебе важно оставить другому право справиться самому.",
+    "You give people room to cope on their own.",
+    "При чужом горе ты ищешь, какую часть нагрузки можно взять на себя.",
+    "You look for a burden you can lift from someone in grief."
   ],
   [
     "Моральная гибкость",
     "Moral flexibility",
-    "Ты заранее определяешь границы допустимых средств.",
-    "You set limits on means in advance.",
-    "Последствия могут изменить твоё мнение о допустимости исключения.",
-    "Consequences may change your view of an exception."
+    "Трудно согласиться на исключение даже ради желанной цели.",
+    "You hesitate to make exceptions even for a valued goal.",
+    "Ты готов взвешивать допустимость исключений по последствиям.",
+    "You weigh exceptions by their consequences."
   ],
   [
     "Открытость",
     "Openness",
-    "Ты сначала проживаешь чувство наедине с собой.",
-    "You process feelings privately first.",
-    "Ты легко даёшь другим понять, что сейчас происходит внутри.",
-    "You let others know what is happening inside."
+    "В личных разговорах ты можешь оставить многое невысказанным.",
+    "You can leave much unsaid in a personal exchange.",
+    "Ты готов говорить о чувствах, пока они ещё меняются.",
+    "You can talk about feelings while they are changing."
   ],
   [
     "Самоконтроль",
     "Self-control",
-    "Твоя первая реакция быстро становится видимой.",
-    "Your first reaction shows quickly.",
-    "Ты выдерживаешь паузу между сильным чувством и ответом.",
-    "You pause between strong feeling and response."
+    "Волнение может заметно изменить твой тон.",
+    "Emotion can change your tone noticeably.",
+    "Тебе важно выбрать момент для ответа, когда голос снова спокоен.",
+    "You prefer answering when your voice is steady again."
   ],
   [
     "Доверие",
     "Trust",
-    "Ты проверяешь надёжность человека небольшими поручениями.",
-    "You test reliability with small commitments.",
-    "Ты готов дать новому человеку свободу действий с первой встречи.",
-    "You give newcomers latitude from the start."
+    "Доверие для тебя чаще растёт из наблюдений за поступками.",
+    "Your trust tends to grow through observed actions.",
+    "Ты можешь предоставить другому свободу ещё до проверки.",
+    "You can extend freedom before verification."
   ],
   [
     "Лояльность",
     "Loyalty",
-    "Ты заново оцениваешь договорённость, если меняются условия.",
-    "You reassess commitments when conditions change.",
-    "Общее прошлое для тебя имеет вес даже во время серьёзной ссоры.",
-    "Shared history matters even in a serious dispute."
+    "Старая дружба оставляет тебе свободу занять другую сторону.",
+    "An old friendship leaves you free to take a different side.",
+    "В конфликте ты вспоминаешь, кто прежде тебя поддерживал.",
+    "You remember past support in a conflict."
   ],
   [
     "Близость",
     "Closeness",
-    "Для восстановления сил тебе часто нужно побыть отдельно.",
-    "You often recharge in solitude.",
-    "Чувство связи с близкими возвращает тебе силы после трудного дня.",
-    "Connection restores you after a hard day."
+    "Разлуку тебе бывает легче переносить наедине с собой.",
+    "You may handle separation best alone.",
+    "В период перемен тебе особенно нужны общие ритуалы.",
+    "Shared rituals matter to you during change."
   ],
   [
     "Социальная гибкость",
     "Social fluency",
-    "Ты сохраняешь привычную манеру в разных компаниях.",
-    "You keep your manner across groups.",
-    "Ты подбираешь язык и темп разговора под конкретного собеседника.",
-    "You adjust language and pace to the listener."
+    "Ты реже вмешиваешься в ход общего разговора.",
+    "You seldom steer a group conversation.",
+    "Тебе удаётся вернуть собеседника в разговор, сменив подход.",
+    "You can draw someone back into a conversation by changing approach."
   ],
   [
     "Защита уязвимости",
     "Guardedness",
-    "Тебе сравнительно легко признать, что ты нуждаешься в поддержке.",
-    "You can admit needing support.",
-    "Ты тщательно выбираешь, кому можно показать свои сомнения.",
-    "You choose carefully who sees your doubts."
+    "Тебе не всегда нужно скрывать растерянность.",
+    "You do not always need to mask uncertainty.",
+    "Ты бережёшь право самому решать, кто увидит твоё волнение.",
+    "You choose who gets to see you unsettled."
   ],
   [
     "Конфронтация",
     "Confrontation",
-    "Ты ищешь способ снять напряжение до прямого столкновения.",
-    "You look to ease tension before a clash.",
-    "Ты готов назвать предмет конфликта вслух при всех участниках.",
-    "You can name a conflict in front of everyone involved."
+    "Пауза в споре бывает для тебя полезнее немедленной реакции.",
+    "You may find a pause more useful than an immediate response.",
+    "Ты предпочитаешь обсуждать нарушение границ открыто.",
+    "You prefer discussing a crossed boundary openly."
   ],
   [
     "Адаптация",
     "Adaptation",
-    "Ты даёшь выбранному пути время показать результат.",
-    "You give a chosen path time to work.",
-    "Ты быстро меняешь подход при появлении новой информации.",
-    "You change course quickly with new information."
+    "Ты склонен дать прежнему замыслу ещё одну попытку.",
+    "You tend to give the original plan another try.",
+    "После неудачи ты можешь поменять саму цель.",
+    "A setback may lead you to change the goal itself."
   ],
   [
     "Безопасность",
     "Security",
-    "Ты миришься с неопределённостью ради свободы манёвра.",
-    "You accept uncertainty for room to maneuver.",
-    "Запас времени или ресурсов помогает тебе думать свободнее.",
-    "A reserve of time or resources helps you think freely."
+    "Ты можешь начать, ещё не зная пути отступления.",
+    "You can begin without knowing the way out.",
+    "Тебе проще решиться, если предусмотрена остановка.",
+    "Having a stopping point makes commitment easier."
   ],
   [
     "Сопротивление",
     "Resistance",
-    "Ты чаще ищешь возможности внутри действующих правил.",
-    "You seek openings within existing rules.",
-    "При давлении извне ты ищешь способ оспорить само ограничение.",
-    "Under pressure you look for ways to challenge the constraint."
+    "Тебе ближе поиск допустимого пути в заданных рамках.",
+    "You look for an acceptable route within the rules.",
+    "Иногда тебе важно добиться отмены самого запрета.",
+    "Sometimes you want the restriction itself lifted."
+  ],
+  [
+    "Любознательность",
+    "Curiosity",
+    "Тебе нужен повод углубиться в тему.",
+    "You want a reason to dig deeper.",
+    "Тебе интересно искать объяснение без обещания пользы.",
+    "You pursue explanations without a promise of utility."
+  ],
+  [
+    "Мастерство",
+    "Mastery",
+    "Уверенного владения навыком тебе часто достаточно.",
+    "Fluency is often enough for you.",
+    "Даже после успеха ты продолжаешь оттачивать технику.",
+    "You refine your technique even after success."
+  ],
+  [
+    "Прощение",
+    "Forgiveness",
+    "Для восстановления отношений тебе может понадобиться длительное время.",
+    "Repairing a bond may take you time.",
+    "Ты готов дать второй шанс после обиды.",
+    "You are willing to give another chance after hurt."
+  ],
+  [
+    "Ответственность",
+    "Accountability",
+    "Ты предпочитаешь делить ответственность за последствия.",
+    "You prefer to share accountability.",
+    "Ты готов лично отвечать за последствия общего решения.",
+    "You take personal responsibility for collective decisions."
   ]
 ]

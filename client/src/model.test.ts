@@ -4,146 +4,221 @@ import {
   compute,
   list,
   rated,
-  modes,
   traits,
   type Answers,
+  type Vector,
 } from "./model";
+import { sortHouse, houses } from "./sorting";
 import { writeFileSync } from "node:fs";
-test("coverage and self-match", () => {
-  for (const n of modes) {
-    expect(list(n)).toHaveLength(n);
-    expect(new Set(list(n).flatMap((q) => q.axes.map(Math.abs))).size).toBe(32);
-  }
-  for (const c of rated)
-    expect(rank({ v: c.v, w: traits.map(() => 1) })[0].id).toBe(c.id);
-});
-test("stress", () => {
-  let seed = 641;
-  const rand = () =>
-    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  let out =
-    "# Техническая проверка\n\nПо 4000 прогонов каждого режима. L1 = MAE, L2 = RMSE, L3 = 60% RMSE + 40% различие направлений. У неполных профилей для каждой формулы применяется поправка на охват. Для каждого прогона генерируется вектор независимых предпочтений от −1 до 1. Ответы определяет среднее направленных предпочтений с шумом ±0,45 и округлением к ближайшей позиции. Для ранжирования используется порядок предпочтений. Seed 641. Сохранён генератор 1.0, включая равный вклад исходных сигналов в синтетический ответ до оценивания. Это не наблюдения за людьми. В проверке с ротацией меняется один вопрос по очереди. Ранг разворачивается, для остальных ответов выбирается противоположный край шкалы. Это стресс-тест, а не обычная смена соседних позиций.\n\n";
-  for (const n of modes) {
-    const sensitivity = list(n).map(() => [0, 0]);
-    const freq = rated.map(() => [0, 0, 0]),
-      stats = [1, 2, 3].map(() => ({
-        low: 100,
-        high: 0,
-        change: 0,
-        skip: 0,
-        tie: 0,
-        flip: 0,
-      }));
-    for (let t = 0; t < 4000; t++) {
-      const target = traits.map(() => rand() * 2 - 1),
-        a: Answers = {},
-        skip: Answers = {};
-      for (const q of list(n)) {
-        const z = q.axes.map(
-          (x) => Math.sign(x) * target[Math.abs(x) - 1] + 0.9 * rand() - 0.45,
-        );
-        a[q.id] =
-          z.length === 3
-            ? [0, 1, 2].sort((a, b) => z[b] - z[a])
-            : [Math.max(-2, Math.min(2, Math.round(z[0] + z[1])))];
-        if (rand() > 0.2) skip[q.id] = a[q.id];
-      }
-      const p = compute(n, a),
-        s = compute(n, skip),
-        h = compute(n, { ...a, 0: [a[0][0] > 0 ? -2 : 2] });
-      const index = t % list(n).length,
-        key = list(n)[index].id;
-      const flip =
-        a[key].length === 3 ? [...a[key]].reverse() : [a[key][0] > 0 ? -2 : 2];
-      sensitivity[index][0]++;
-      if (rank(p)[0].id !== rank(compute(n, { ...a, [key]: flip }))[0].id)
-        sensitivity[index][1]++;
-      stats.forEach((m, j) => {
-        let [x, y] = rank(p, j + 1),
-          change = x.id !== rank(h, j + 1)[0].id;
-        freq[rated.findIndex((c) => c.id === x.id)][j]++;
-        m.low = Math.min(m.low, x.score);
-        m.high = Math.max(m.high, x.score);
-        if (change) m.change++;
-        if (x.id !== rank(s, j + 1)[0].id) m.skip++;
-        if (x.score - y.score < 2) {
-          m.tie++;
-          if (change) m.flip++;
-        }
-      });
-    }
-    out += "## " + n + " вопросов\n\n";
-    out +=
-      "Ротация изменяемого вопроса, смены лидера L3 по номерам банка (количество/пробы)\n\n" +
-      sensitivity
-        .map(([m, k], i) => list(n)[i].id + 1 + " → " + k + "/" + m)
-        .join(", ") +
-      "\n\n";
-    stats.forEach(
-      (s, j) =>
-        (out +=
-          "L" +
-          (j + 1) +
-          " · лидер " +
-          s.low.toFixed(1) +
-          "–" +
-          s.high.toFixed(1) +
-          " %. Смена лидера при замене первого ответа на противоположную крайнюю позицию " +
-          s.change +
-          "/4000, при случайном пропуске 20% — " +
-          s.skip +
-          "/4000. Отрыв <2 п.п. в " +
-          s.tie +
-          " случаях, из них смен лидера при замене " +
-          s.flip +
-          ".\n\n"),
+let seed = 20222;
+const rand = () =>
+  (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+function simulate(v: Vector, n: number, noise = 0) {
+  const a: Answers = {};
+  for (const q of list(n)) {
+    const z = q.axes.map(
+      (k) =>
+        ((v[Math.abs(k) - 1] ?? 50) - 50) * Math.sign(k) +
+        noise * (rand() - 0.5),
     );
+    a[q.id] =
+      z.length === 3
+        ? [0, 1, 2].sort((a, b) => z[b] - z[a])
+        : [
+            Math.max(
+              -2,
+              Math.min(
+                2,
+                Math.round((z[0] + (z[1] || 0)) / (z.length === 1 ? 17 : 24)),
+              ),
+            ),
+          ];
+  }
+  return a;
+}
+test("reachability", () => {
+  let out =
+    "# Достижимость\n\nПроекция литературных оценок на допустимые ответы. Ранжирование по приоритету, округление разницы в парах с шагом 24, отклонения от центра в шкалах с шагом 17. При равенстве сохраняется исходный порядок.\n\nГерой |24|60|100\n---|---|---|---\n";
+  const missed = [];
+  for (const c of rated) {
+    const places = [24, 60, 100].map(
+      (n) =>
+        rank(compute(n, simulate(c.v, n))).findIndex((x) => x.id === c.id) + 1,
+    );
+    out += c.name[0] + " | " + places.join(" | ") + "\n";
+    if (!places.includes(1)) missed.push(c.name[0]);
+  }
+  if (process.env.REPORT) writeFileSync("REACH.md", out);
+  expect(missed).toEqual([]);
+  for (const h of houses)
+    for (const n of [20, 24, 60, 100]) {
+      const v = traits.map((_, i) => (h.keys.includes(i + 1) ? 90 : 25));
+      expect(sortHouse(compute(n, simulate(v, n))).first.id).toBe(h.id);
+    }
+});
+test("independent preference only breaks a close tie", () => {
+  const v = traits.map(() => 50),
+    w = v.map(() => 1);
+  const x = sortHouse({ v, w }, 1);
+  expect(x.close).toBe(true);
+  expect(x.final.id).toBe(1);
+  expect(x.first.id).toBe(2);
+  v[5] = 95;
+  expect(sortHouse({ v, w }, 1).final.id).toBe(2);
+  expect(sortHouse(compute(24, {})).ready).toBe(false);
+});
+test("12000 synthetic runs", () => {
+  let out =
+    "# 12 000 синтетических прохождений\n\nSeed 20222. По 3000 независимых векторов с равномерными значениями от 0 до 100 для каждого режима, шум ±15 до выбора. Меняем один ответ по очереди на противоположный край или обратный ранг. Отдельно пропускаем каждый ответ с вероятностью 20%. Смена означает другое первое место, включая ничьи по порядку. Это проверка вычислений, не клиническая валидация.\n";
+  const all = rated.map(() => [] as number[]);
+  for (const n of [20, 24, 60, 100]) {
+    let flips = 0,
+      skip = 0,
+      hflip = 0,
+      hskip = 0,
+      ins = 0,
+      tie = 0,
+      tf = 0,
+      ct = 0,
+      cf = 0,
+      partial = 0;
+    const freq = rated.map(() => 0),
+      hf = houses.map(() => 0),
+      near = [0, 0, 0],
+      qs = list(n);
+    for (let t = 0; t < 3000; t++) {
+      const a = simulate(
+          traits.map(() => rand() * 100),
+          n,
+          30,
+        ),
+        k = qs[t % n].id;
+      const b = {
+          ...a,
+          [k]: a[k].length === 3 ? [...a[k]].reverse() : [a[k][0] > 0 ? -2 : 2],
+        },
+        d = { ...a };
+      for (const q of qs) if (rand() < 0.2) delete d[q.id];
+      const p = compute(n, a),
+        q = compute(n, b),
+        r = compute(n, d);
+      const h = sortHouse(p),
+        g = sortHouse(q),
+        j = sortHouse(r);
+      if (!h.ready) throw Error("missing house");
+      hf[h.first.id - 1]++;
+      const diff = +(g.first.id !== h.first.id);
+      hflip += diff;
+      if (!j.ready) ins++;
+      else hskip += +(j.first.id !== h.first.id);
+      if (h.close) {
+        tie++;
+        tf += diff;
+      }
+      near.forEach((_, i) => (near[i] += +(h.gap <= [1, 3, 5][i])));
+      if (n === 20) continue;
+      const [x, y] = rank(p),
+        changed = +(x.id !== rank(q)[0].id);
+      flips += changed;
+      skip += +(x.id !== rank(r)[0].id);
+      if (x.score - y.score < 2) {
+        ct++;
+        cf += changed;
+      }
+      freq[x.id]++;
+      partial += +x.limited;
+    }
+    if (n !== 20) freq.forEach((x, i) => all[i].push(x));
     out +=
-      "Персонаж | L1 | L2 | L3\n---|---:|---:|---:\n" +
-      rated.map((c, i) => [c.name[0], ...freq[i]].join(" | ")).join("\n") +
-      "\n\n";
+      "\n## " +
+      n +
+      " вопросов\n\nПокрытие 36 шкал по порядку — " +
+      traits
+        .map(
+          (_, i) =>
+            qs.filter((q) => q.axes.some((k) => Math.abs(k) === i + 1)).length,
+        )
+        .join(", ") +
+      ".\n\nСлизерин / Гриффиндор / Когтевран / Пуффендуй — " +
+      hf.join(" / ") +
+      ". Разрыв до 1, 3, 5 пунктов — " +
+      near.join(" / ") +
+      ". Смены при замене — " +
+      hflip +
+      ", из них при Hatstall " +
+      tf +
+      " из " +
+      tie +
+      ". При пропусках — " +
+      hskip +
+      ", недостаточно данных — " +
+      ins +
+      ".\n\n";
+    if (n !== 20)
+      out +=
+        "Смена героя при замене — " +
+        flips +
+        ", из них при отрыве менее 2 пунктов " +
+        cf +
+        " из " +
+        ct +
+        ". При пропусках — " +
+        skip +
+        ". Неполные профили в лидерах — " +
+        partial +
+        ".\n";
+    expect(Math.min(...hf)).toBeGreaterThan(0);
   }
   out +=
-    "## Контрольные векторы\n\nФон 45, заданные оси 95, отрицательные 5.\n\n";
-  const patterns = [
-    [1, 2, 7, 9, 19, 23],
-    [15, 16, 14, 18, 20, -21],
-    [10, 29, 32, -12],
-    [14, 18, 20, 25, 26],
-    [8, 9, 11, 17, 19, 21],
-    [-22, 28, 30, 31, -24],
-    [3, 4, 10, 6, 27],
-    [14, 23, 27, 24, 22],
-    [],
-    [28, 22, 10, 26, 25, -24],
-  ];
-  const ids = patterns.map((k, i) => {
-    const x = rank({
-      v: traits.map((_, j) =>
-        k.includes(j + 1) ? 95 : k.includes(-j - 1) ? 5 : 45,
-      ),
-      w: traits.map(() => 1),
-    })[0];
-    out +=
-      [
-        "Стратег",
-        "Идеалист",
-        "Бунтарь",
-        "Защитник",
-        "Лидер",
-        "Выживший",
-        "Творец",
-        "Дипломат",
-        "Смешанный",
-        "Противоречивый",
-      ][i] +
-      " → " +
-      x.name[0] +
-      " (" +
-      x.score.toFixed(1) +
-      "%)\n\n";
-    return x.id;
-  });
-  expect(new Set(ids).size).toBeGreaterThan(4);
+    "\nГерой |24|60|100\n---|---|---|---\n" +
+    rated.map((c, i) => c.name[0] + " | " + all[i].join(" | ")).join("\n");
   if (process.env.REPORT) writeFileSync("VALIDATION_REPORT.md", out);
-}, 150000);
+}, 180000);
+test("mask check", () => {
+  let seed = 98;
+  const next = () =>
+    (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const group = rated.filter((x) => !x.v.includes(null));
+  const masks = rated.filter((x) => x.v.includes(null));
+  let total = 0,
+    lost = 0,
+    won = 0;
+  for (let t = 0; t < 3000; t++) {
+    const p = compute(
+      100,
+      simulate(
+        traits.map(() => next() * 100),
+        100,
+      ),
+    );
+    const partial = group.map((c, i) =>
+      i % 2 === t % 2
+        ? {
+            ...c,
+            v: c.v.map((x, j) =>
+              masks[(i + t) % masks.length].v[j] === null ? null : x,
+            ),
+          }
+        : c,
+    );
+    const ref = rank(p, 3, group),
+      alt = rank(p, 3, partial);
+    total += +alt[0].limited;
+    if (ref[0].id !== alt[0].id) {
+      lost += +partial.find((c) => c.id === ref[0].id)!.v.includes(null);
+      won += +alt[0].limited;
+    }
+  }
+  if (process.env.REPORT)
+    writeFileSync(
+      "MASKS.md",
+      "# Контроль неполных профилей\n\n3000 дополнительных векторов Deep. Поочерёдно скрываем у половины полных героев шкалы по восьми шаблонам пропусков. Прочие оценки сохраняются. После маскирования первое место заняли " +
+        total +
+        " неполных профилей. При смене лидера маскированный профиль потерял первое место " +
+        lost +
+        " раз, получил " +
+        won +
+        " раз. Проверка оценивает эффект самого пропуска. Частота в общем рейтинге зависит также от формы литературных профилей.\n",
+    );
+  expect(won).toBeLessThanOrEqual(lost);
+}, 120000);

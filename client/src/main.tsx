@@ -1,3 +1,5 @@
+import { Scene } from "./Journey";
+import { volumeTo, volume } from "./shared";
 import React, { useEffect, useState, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -20,8 +22,9 @@ import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/manrope/cyrillic-500.css";
 import "@fontsource/manrope/latin-500.css";
 import "./style.css";
+import "./journey.css";
 const Report = lazy(() => import("./Report"));
-const key = "hogwarts.mirror.v1";
+const key = "hogwarts.mirror.v2";
 function read() {
   try {
     return JSON.parse(localStorage.getItem(key) || "{}") || {};
@@ -29,6 +32,13 @@ function read() {
     return {};
   }
 }
+const legacy = (() => {
+  try {
+    return !!JSON.parse(localStorage.getItem("hogwarts.mirror.v1") || "{}").run;
+  } catch {
+    return false;
+  }
+})();
 const initial = read(),
   shared = /^#mirror=(\d{1,2})-(\d{1,4})$/.exec(location.hash);
 const particles = (
@@ -51,6 +61,7 @@ function App() {
     [theme, setTheme] = useState(initial.theme || 0),
     [canon, spoilers] = useState(!!initial.canon),
     [motion, animate] = useState(initial.motion ?? true),
+    [pref, prefer] = useState<number>(initial.pref || 0),
     [audio, sound] = useState(false),
     [menu, panel] = useState(""),
     [run, save] = useState<Run | null>(initial.run || null),
@@ -86,11 +97,12 @@ function App() {
           canon,
           motion,
           run,
+          pref,
           seen: true,
           page:
             page === "quiz" || page === "chapter"
               ? "quiz"
-              : page === "result" || page === "reveal"
+              : page === "result" || page === "reveal" || page === "sorting"
                 ? "result"
                 : "home",
         }),
@@ -98,33 +110,26 @@ function App() {
     } catch {
       fail(true);
     }
-  }, [page, l, theme, canon, motion, run]);
+  }, [page, l, theme, canon, motion, run, pref]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === "Escape") panel("");
     };
     window.addEventListener("keydown", k);
-    const next: Record<string, [number, string]> = {
-      intro: [6500, "home"],
-      chapter: [2300, "quiz"],
-      reveal: [6900, "result"],
-    };
-    const x = next[page],
-      timer = x ? setTimeout(() => go(x[1]), reduce ? 0 : x[0]) : undefined;
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", k);
-    };
+    return () => window.removeEventListener("keydown", k);
   }, [page, reduce]);
   function update(r: Run, chapter: boolean) {
     save(r);
     if (r.pos === r.n) {
-      play(audio, 2);
-      go(reduce ? "result" : "reveal");
+      prefer(0);
+      go(reduce ? "result" : "sorting");
     } else if (chapter) {
       play(audio, 1);
       go(reduce ? "quiz" : "chapter");
-    } else scrollTo(0, 0);
+    } else {
+      play(audio, 4);
+      scrollTo(0, 0);
+    }
   }
   const nav = (
     <>
@@ -165,7 +170,7 @@ function App() {
       </label>
     </>
   );
-  const start = () => {
+  const start = (size = n) => {
     if (
       run &&
       !confirm(
@@ -173,15 +178,16 @@ function App() {
       )
     )
       return;
+    if (size === 20) go("quiz");
     update(
       {
-        n,
-        version: "1.0",
+        n: size,
+        version: "2.0",
         pos: 0,
         a: {},
         seed: Math.floor(Math.random() * 10000),
       },
-      true,
+      size !== 20,
     );
   };
   const modesView = () =>
@@ -192,7 +198,9 @@ function App() {
     chapter = page === "chapter",
     reveal = page === "reveal";
   return (
-    <context.Provider value={{ l, canon, go, t }}>
+    <context.Provider
+      value={{ l, canon, go, t, applyTheme: setTheme, pref, prefer }}
+    >
       <div
         onClickCapture={(e) => {
           if ((e.target as Element).closest("button")) play(audio);
@@ -206,54 +214,8 @@ function App() {
             )}
           </aside>
         )}
-        {opening || chapter || reveal ? (
-          <div key={page} className={"scene " + (chapter ? "chapter" : "")}>
-            {particles}
-            {mark}
-            {chapter && run ? (
-              <h2>ACT {acts[Math.floor(list(run.n)[run.pos].id / 20)]}</h2>
-            ) : (
-              <div className="script">
-                {reveal && (
-                  <small>
-                    {t(
-                      "32 шкалы · Взвешивание ответов · Сравнение профилей",
-                      "32 axes · Weighting answers · Comparing profiles",
-                    )}
-                  </small>
-                )}
-                <h2>
-                  {opening
-                    ? t(
-                        "В пустом классе стоит зеркало",
-                        "In an empty classroom stands a mirror",
-                      )
-                    : t(
-                        "На стекле проступает силуэт",
-                        "A silhouette forms in the glass",
-                      )}
-                </h2>
-                <h2>
-                  {opening
-                    ? t("Кого ты увидишь в нём?", "Who will you see in it?")
-                    : t(
-                        "Ты узнаёшь его по своим решениям",
-                        "Your choices bring it into focus",
-                      )}
-                </h2>
-              </div>
-            )}
-            <button
-              onClick={() => go(opening ? "home" : chapter ? "quiz" : "result")}
-            >
-              {opening
-                ? "Skip Intro"
-                : reveal
-                  ? "Skip Reveal"
-                  : t("Продолжить", "Continue")}{" "}
-              <ArrowRight />
-            </button>
-          </div>
+        {opening || chapter || reveal || page === "sorting" ? (
+          <Scene key={page} page={page} run={run} audio={audio} />
         ) : (
           <>
             <header className={page === "home" ? "overlay" : ""}>
@@ -312,6 +274,17 @@ function App() {
                         </button>
                       ))}
                       {settings}
+                      <label>
+                        {t("Громкость", "Volume")}
+                        <input
+                          type="range"
+                          min="0"
+                          max="1"
+                          step=".05"
+                          defaultValue={volume}
+                          onChange={(e) => volumeTo(+e.currentTarget.value)}
+                        />
+                      </label>
                       <button onClick={() => go("privacy")}>
                         {t("Приватность", "Privacy")}
                       </button>
@@ -320,8 +293,8 @@ function App() {
                           if (
                             confirm(
                               t(
-                                "Удалить ответы и настройки?",
-                                "Clear answers and settings?",
+                                "Удалить ответы и настройки 2.0?",
+                                "Clear 2.0 answers and settings?",
                               ),
                             )
                           ) {
@@ -364,32 +337,49 @@ function App() {
                     <p>
                       {cast.length}{" "}
                       {t(
-                        "героев · 7 книг · 3 режима",
-                        "characters · 7 books · 3 modes",
+                        "героев · 7 книг · 4 режима",
+                        "characters · 7 books · 4 modes",
                       )}
                       <br />
                       {t(
-                        "Узнай, чьи решения похожи на твои.",
-                        "Discover whose choices resemble yours.",
+                        "Твой персонаж и твой факультет",
+                        "Your character and your house",
                       )}
                     </p>
-                    <button
-                      className="gold primary"
-                      onClick={() =>
-                        run ? go(finished ? "result" : "quiz") : modesView()
-                      }
-                    >
-                      {run
-                        ? finished
-                          ? t("Мой результат", "My result")
-                          : t("Продолжить", "Resume") +
-                            " · " +
-                            (run.pos + 1) +
-                            "/" +
-                            run.n
-                        : t("Начать исследование", "Begin the study")}{" "}
-                      <ArrowRight />
-                    </button>
+                    <div className="actions">
+                      <button
+                        className="gold primary"
+                        onClick={() =>
+                          run ? go(finished ? "result" : "quiz") : modesView()
+                        }
+                      >
+                        {run
+                          ? finished
+                            ? t("Мой результат", "My result")
+                            : t("Продолжить", "Resume") +
+                              " · " +
+                              (run.pos + 1) +
+                              "/" +
+                              run.n
+                          : t("Начать исследование", "Begin the study")}{" "}
+                        <ArrowRight />
+                      </button>
+                      <button
+                        className="sortNow primary"
+                        onClick={() => start(20)}
+                      >
+                        {t("Пройти распределение", "Sorting Ceremony")}{" "}
+                        <ArrowRight />
+                      </button>
+                    </div>
+                    {legacy && (
+                      <a className="legacy" href={base + "v1/"}>
+                        {t(
+                          "Открыть сохранение 1.0 · для версии 2.0 начни заново",
+                          "Open 1.0 session · start fresh for 2.0",
+                        )}
+                      </a>
+                    )}
                   </div>
                   <button className="down" onClick={modesView}>
                     {t("Об исследовании", "About the study")}
@@ -441,7 +431,7 @@ function App() {
                           "Spoiler-free · enable full canon",
                         )}
                   </label>
-                  <button className="gold primary" onClick={start}>
+                  <button className="gold primary" onClick={() => start()}>
                     {t("Начать", "Start")}{" "}
                     {["Express", "Full", "Deep"][modes.indexOf(n)]}
                     <ArrowRight />
@@ -457,8 +447,8 @@ function App() {
                     <p>{cast[0].intro[l]}</p>
                     <p>
                       {t(
-                        "Сравни свой профиль по 32 шкалам, изучи близкие черты и различия. Все вычисления происходят в браузере.",
-                        "Compare 32 dimensions and explore similarities and differences. All scoring happens in your browser.",
+                        "Сравни свой профиль по 36 шкалам, изучи близкие черты и различия. Все вычисления происходят в браузере.",
+                        "Compare 36 dimensions and explore similarities and differences. All scoring happens in your browser.",
                       )}
                     </p>
                     <button onClick={() => go("method")}>
@@ -483,7 +473,7 @@ function App() {
                 </footer>
               </main>
             ) : page === "quiz" && run ? (
-              <Quiz key={run.pos} run={run} update={update} />
+              <Quiz saveDraft={save} key={run.pos} run={run} update={update} />
             ) : page === "result" && run ? (
               <Suspense fallback={<section>HOGWARTS …</section>}>
                 <Report
@@ -504,7 +494,7 @@ function App() {
                 </h2>
                 <button
                   onClick={() => {
-                    save({ ...run, pos: 0 });
+                    save({ ...run, draft: undefined, pos: 0 });
                     go("quiz");
                   }}
                 >
@@ -527,7 +517,11 @@ function App() {
                 </article>
               </section>
             ) : (
-              <Library key={page} page={page} />
+              <Library
+                run={finished && run?.n !== 20 ? run : null}
+                key={page}
+                page={page}
+              />
             )}
           </>
         )}

@@ -1,1902 +1,2408 @@
 [
  {
   "id": 0,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   1,
-   -3
-  ],
   "q": [
-   "До отправления Хогвартс-экспресса час. Вход на вокзал закрыт. С чего начнёшь?",
-   "The Hogwarts Express leaves in an hour. The station entrance is closed. What comes first?"
+   "Нашлось письмо, написанное тобой десять лет назад. Что хочется узнать о себе тогдашнем?",
+   "You find a letter you wrote ten years ago. What do you want to rediscover?"
   ],
   "options": [
    [
-    "Сравню обходные пути по карте",
-    "Compare detours on a map"
+    "Какие вопросы не давали мне спать",
+    "Which questions kept me awake"
    ],
    [
-    "Пойду вдоль здания и разберусь на месте",
-    "Walk around the building and improvise"
+    "Кем я мечтал стать",
+    "What I aspired to become"
+   ],
+   [
+    "По кому я скучал",
+    "Who I missed"
    ]
-  ]
+  ],
+  "axes": [
+   33,
+   8,
+   26
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
  },
  {
   "id": 1,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   4,
-   -31
-  ],
   "q": [
-   "Профессор оставляет тебе на месяц пустую теплицу. Что займёт тебя в первый день?",
-   "A professor lends you an empty greenhouse for a month. What fills your first day?"
+   "Тест на способности советует профессию, о которой ты не думал. Чему дашь больше веса?",
+   "An aptitude test suggests an unexpected career. What carries most weight?"
   ],
   "options": [
    [
-    "Испытаю необычные способы скрещивать растения",
-    "Try unusual ways of crossing plants"
+    "Собственному ощущению от пробного дня",
+    "My own experience on a trial day"
    ],
    [
-    "Проверю защиту от колючек и ядовитой пыльцы",
-    "Check protection against thorns and toxic pollen"
-   ]
-  ]
- },
- {
-  "id": 2,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   5,
-   -22
-  ],
-  "q": [
-   "Ты садишься за стол своего факультета. Разговоры стихают. Что сделаешь сначала?",
-   "As you sit down at your house table, voices fall silent. What do you do first?"
-  ],
-  "options": [
-   [
-    "Посмотрю, кто с кем переглянулся",
-    "Watch who exchanges glances"
+    "Мнению мастера, который меня обучал",
+    "The judgement of the expert who trained me"
    ],
    [
-    "Скажу, что мне стало неловко",
-    "Say I feel awkward"
+    "Данным о том, как сделан прогноз",
+    "Evidence about how the prediction was made"
    ]
-  ]
- },
- {
-  "id": 3,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   7,
-   -6
-  ],
-  "q": [
-   "Время после уроков есть только на один опыт с чарами. Какой выберешь?",
-   "There’s time for only one Charms project after class. Which would you choose?"
-  ],
-  "options": [
-   [
-    "Чары, которые будут понемногу укреплять стены школы годами",
-    "A charm that strengthens the school walls gradually over years"
-   ],
-   [
-    "Заклинание, которое может починить всю башню разом или рассыпать её в пыль",
-    "A spell that might repair a tower at once or turn it to dust"
-   ]
-  ]
- },
- {
-  "id": 4,
-  "weights": [
-   1,
-   1
   ],
   "axes": [
    10,
-   -26
-  ],
-  "q": [
-   "Впереди свободный день в Хогсмиде. Что для тебя важнее?",
-   "You have a free day in Hogsmeade. What matters more?"
-  ],
-  "options": [
-   [
-    "Свобода менять планы в одиночку",
-    "Freedom to change plans alone"
-   ],
-   [
-    "Возможность разделить впечатления",
-    "Sharing discoveries"
-   ]
-  ]
- },
- {
-  "id": 5,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   2,
-   9
-  ],
-  "q": [
-   "В день сдвоенных уроков мне спокойнее, если я заранее знаю, когда займусь каждым заданием.",
-   "On days with double lessons I feel calmer if I know when I’ll tackle each assignment."
-  ],
-  "options": []
- },
- {
-  "id": 6,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   -8,
-   -13
-  ],
-  "q": [
-   "Если работа по-прежнему увлекает, мне необязательно добиваться повышения.",
-   "As long as the work stays interesting, I don’t feel a need to pursue promotion."
-  ],
-  "options": []
- },
- {
-  "id": 7,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   23,
-   28
-  ],
-  "q": [
-   "Даже когда друзья меня задели, я сначала подбираю слова, чтобы объяснить, что чувствую.",
-   "Even when friends hurt me, I take time to find words for what I feel."
-  ],
-  "options": []
- },
- {
-  "id": 8,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   30,
-   3
-  ],
-  "q": [
-   "Если зелье не получается, мне интересно придумать, что ещё можно сварить из тех же ингредиентов.",
-   "When a potion goes wrong, I enjoy inventing a different brew with the same ingredients."
-  ],
-  "options": []
- },
- {
-  "id": 9,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   27,
-   -10
-  ],
-  "q": [
-   "Манера моей речи заметно меняется от компании к компании.",
-   "My way of speaking changes noticeably between groups."
-  ],
-  "options": []
- },
- {
-  "id": 10,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   16,
-   -21
-  ],
-  "q": [
-   "Есть личные правила, которые я сохраняю, даже когда они мешают удобному решению.",
-   "I keep some personal rules even when they complicate an easy solution."
-  ],
-  "options": []
- },
- {
-  "id": 11,
-  "weights": [
-   1,
+   12,
    1
   ],
-  "axes": [
-   17,
-   -4
+  "weights": [
+   0.72,
+   0.72,
+   0.72
   ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 2,
   "q": [
-   "Что первым делом оценишь на выставке волшебных изобретений?",
-   "What do you look for first at an exhibition of magical inventions?"
+   "Ты получил ключ от заброшенного кинотеатра на один день. За что возьмёшься?",
+   "You have the key to a disused cinema for a day. What would you do?"
   ],
   "options": [
    [
-    "Практическую пользу",
-    "Practical benefit"
+    "Поставлю спектакль прямо в зрительном зале",
+    "Stage a play among the seats"
    ],
    [
-    "Неожиданный замысел",
-    "Surprise"
+    "Устрою благотворительный показ",
+    "Run a fundraiser screening"
+   ],
+   [
+    "Найду следы прежних владельцев",
+    "Look for traces of past owners"
    ]
-  ]
- },
- {
-  "id": 12,
-  "weights": [
-   1,
-   0
   ],
   "axes": [
-   -5,
-   -1
+   4,
+   17,
+   5
   ],
-  "q": [
-   "После фильма мне проще передать общее впечатление, чем перечислить детали, которые его создали.",
-   "After a film I find it easier to describe the overall mood than to name the details behind it."
+  "weights": [
+   0.72,
+   0.72,
+   0.72
   ],
-  "options": []
+  "kind": "extremes",
+  "version": "2.0"
  },
  {
-  "id": 13,
+  "id": 3,
+  "q": [
+   "После долгого перерыва тебя зовут на сцену. Что поможет вернуться?",
+   "You’re invited back on stage after a long break. What helps you return?"
+  ],
+  "options": [
+   [
+    "Сразу выйти к публике, пока страшно",
+    "Face an audience while still afraid"
+   ],
+   [
+    "Заранее проверить самые трудные места",
+    "Rehearse the riskiest passages first"
+   ],
+   [
+    "Сменить привычный жанр",
+    "Switch to a different genre"
+   ]
+  ],
+  "axes": [
+   6,
+   31,
+   30
+  ],
   "weights": [
-   1,
-   0.55
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 4,
+  "q": [
+   "На год можно оставить только одно занятие. Что труднее потерять?",
+   "You can keep one pursuit for a year. Which would be hardest to lose?"
+  ],
+  "options": [
+   [
+    "То, за которое меня ценят",
+    "The one people value me for"
+   ],
+   [
+    "То, в котором оттачиваю технику",
+    "The one where I refine my technique"
+   ],
+   [
+    "То, что пригодится через десять лет",
+    "The one that will matter in ten years"
+   ]
   ],
   "axes": [
    13,
-   8
-  ],
-  "q": [
-   "Когда человек, чьё мнение я ценю, отмечает мой успех, мне хочется взяться за задачу сложнее.",
-   "When someone I respect notices my progress, I want to take on a harder challenge."
-  ],
-  "options": []
- },
- {
-  "id": 14,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -2,
-   6
-  ],
-  "q": [
-   "Мне нравится идея сесть в автобус «Ночной рыцарь» и выбрать остановку уже по дороге.",
-   "I like the thought of boarding the Knight Bus and choosing where to get off on the way."
-  ],
-  "options": []
- },
- {
-  "id": 15,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   28,
-   -24
-  ],
-  "q": [
-   "Мне не по себе, когда новый знакомый замечает моё волнение.",
-   "I feel uneasy when a new acquaintance notices my nerves."
-  ],
-  "options": []
- },
- {
-  "id": 16,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   11,
+   34,
    7
   ],
-  "q": [
-   "Мне нравится годами развивать небольшое сообщество и брать на себя организацию встреч без официальной должности.",
-   "I enjoy building a small community over the years and organizing meetings without an official role."
+  "weights": [
+   0.72,
+   0.72,
+   0.72
   ],
-  "options": []
+  "kind": "rank",
+  "version": "2.0"
  },
  {
-  "id": 17,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -31,
-   30
-  ],
+  "id": 5,
   "q": [
-   "Переезд без привычных вещей кажется мне освобождением.",
-   "Moving without familiar belongings feels freeing."
+   "Мне легко показать кому-то черновик, в котором я ещё не уверен.",
+   "I can easily show someone a draft I still feel unsure about."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   -28
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
-  "id": 18,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   14,
-   5
-  ],
+  "id": 6,
   "q": [
-   "По первым строчкам письма, которое принесла сова, я часто угадываю настроение отправителя.",
-   "I can often tell the sender’s mood from the first few lines of an owl post letter."
-  ],
-  "options": []
- },
- {
-  "id": 19,
-  "weights": [
-   0.66,
-   0.66,
-   0.66
-  ],
-  "axes": [
-   1,
-   4,
-   26
-  ],
-  "q": [
-   "Свободный вечер в гостиной факультета. Расставь занятия по важности.",
-   "A free evening in the common room. Rank what matters most to you."
+   "В споре тебя неверно поняли. Что важнее в первые секунды?",
+   "You’re misunderstood in an argument. What matters in the first few seconds?"
   ],
   "options": [
    [
-    "Разгадать загадку старого портрета",
-    "Solve a portrait’s riddle"
+    "Удержать ровный тон",
+    "Keeping my voice steady"
    ],
    [
-    "Смастерить волшебный фонарь",
-    "Make an enchanted lantern"
-   ],
-   [
-    "Посидеть у камина со своими",
-    "Sit by the fire with friends"
+    "Сразу оспорить сказанное",
+    "Challenging the statement at once"
    ]
-  ]
+  ],
+  "axes": [
+   23,
+   -29
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 7,
+  "q": [
+   "В чужой квартире я быстро замечаю вещи, которые стоят не на своих местах.",
+   "In someone else’s home I quickly notice objects that look out of place."
+  ],
+  "options": [],
+  "axes": [
+   5
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 8,
+  "q": [
+   "Нужно объяснить свою работу детям. Как удобнее начать?",
+   "You need to explain your work to children. How would you start?"
+  ],
+  "options": [
+   [
+    "Подхватить пример из их вопросов",
+    "Build on a question they ask"
+   ],
+   [
+    "Провести их по подготовленной цепочке открытий",
+    "Lead them through a planned sequence of discoveries"
+   ]
+  ],
+  "axes": [
+   3,
+   -2
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 9,
+  "q": [
+   "Мне хватило бы тайного авторства книги, которую читают миллионы.",
+   "I’d be content as the anonymous author of a book millions read."
+  ],
+  "options": [],
+  "axes": [
+   -13
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 10,
+  "q": [
+   "В старом дневнике описан день, который ты помнишь иначе. С чего начнёшь?",
+   "An old diary describes a day differently from your memory. What comes first?"
+  ],
+  "options": [
+   [
+    "Сопоставлю даты и события",
+    "Cross-check dates and events"
+   ],
+   [
+    "Попробую почувствовать, каково было автору",
+    "Try to feel what the writer went through"
+   ]
+  ],
+  "axes": [
+   1,
+   -14
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 11,
+  "q": [
+   "В новом доме я первым делом решаю, у кого будет запасной ключ.",
+   "In a new home my first concern is deciding who gets a spare key."
+  ],
+  "options": [],
+  "axes": [
+   9
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 12,
+  "q": [
+   "Я бы сохранил своё имя, даже если под псевдонимом мне было бы легче вписаться в среду.",
+   "I would keep my own name even if a pen name would help me fit in."
+  ],
+  "options": [],
+  "axes": [
+   10
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 13,
+  "q": [
+   "Можно исправить единственный изъян в любимой работе. На что потратишь эту возможность?",
+   "You can repair one flaw in a favourite piece. How will you use the opportunity?"
+  ],
+  "options": [
+   [
+    "Переосмыслю весь замысел вокруг изъяна",
+    "Reimagine the design around the flaw"
+   ],
+   [
+    "Добьюсь точности, которой мне тогда не хватило",
+    "Achieve the precision I lacked then"
+   ]
+  ],
+  "axes": [
+   4,
+   -34
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 14,
+  "q": [
+   "Мысль о том, что через пять лет я могу жить совсем иначе, мешает мне строить дальние планы.",
+   "The thought of living differently in five years makes me reluctant to plan far ahead."
+  ],
+  "options": [],
+  "axes": [
+   -7
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 15,
+  "q": [
+   "Мне интересно пробовать разные способы представляться незнакомым людям.",
+   "I enjoy trying different ways of introducing myself to strangers."
+  ],
+  "options": [],
+  "axes": [
+   27
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 16,
+  "q": [
+   "Во сне ты можешь открыть одну дверь. За какой потянешься?",
+   "In a dream you can open one door. Which do you reach for?"
+  ],
+  "options": [
+   [
+    "За той, которую раньше никогда не замечал",
+    "A door I’ve never noticed before"
+   ],
+   [
+    "За знакомой, ведущей домой",
+    "The familiar one leading home"
+   ]
+  ],
+  "axes": [
+   33,
+   -31
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 17,
+  "q": [
+   "Если мне хватает денег на жизнь, мысль о месте среди лучших редко меня занимает.",
+   "When I earn enough to live on, being among the best rarely occupies my mind."
+  ],
+  "options": [],
+  "axes": [
+   -8
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 18,
+  "q": [
+   "Мне хочется заранее придумать шутку на случай, если мой номер не понравится.",
+   "I like having a joke ready in case my performance falls flat."
+  ],
+  "options": [],
+  "axes": [
+   28
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 19,
+  "q": [
+   "Заклинание на день меняет твою точку зрения на противоположную. Что запишешь вечером?",
+   "A spell reverses your outlook for a day. What will you write down tonight?"
+  ],
+  "options": [
+   [
+    "Какие из новых взглядов стоит сохранить",
+    "Which new views are worth keeping"
+   ],
+   [
+    "Какие убеждения выдержали даже это",
+    "Which convictions survived even this"
+   ]
+  ],
+  "axes": [
+   30,
+   -16
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 20,
+  "q": [
+   "Двое друзей дают разные версии одной ссоры. Что станет опорой?",
+   "Two friends tell conflicting stories about a row. What will you rely on?"
+  ],
+  "options": [
+   [
+    "Готовность пока поверить обоим",
+    "Giving both the benefit of the doubt"
+   ],
+   [
+    "То, кто был рядом со мной в беде",
+    "Who stood by me in trouble"
+   ],
+   [
+    "Одинаковое право каждого быть услышанным",
+    "An equal hearing for each"
+   ]
+  ],
+  "axes": [
+   24,
+   25,
+   15
+  ],
   "weights": [
-   1,
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
+ },
+ {
+  "id": 21,
+  "q": [
+   "За столом постоянно перебивают одного гостя. Что тебе привычнее?",
+   "One guest keeps getting interrupted. What comes naturally?"
+  ],
+  "options": [
+   [
+    "Попробовать понять, хочет ли он продолжать",
+    "Sense whether they want to go on"
+   ],
+   [
+    "Сесть рядом и дослушать его",
+    "Sit beside them and listen"
+   ],
+   [
+    "Вернуть ему слово удачным вопросом",
+    "Draw them back in with a well-timed question"
+   ]
+  ],
+  "axes": [
+   14,
+   20,
+   27
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 22,
+  "q": [
+   "Друг без спроса прочёл твою переписку и извинился. Чего хочется сейчас?",
+   "A friend read your messages without asking and apologised. What do you want now?"
+  ],
+  "options": [
+   [
+    "Дать ему шанс начать с чистого листа",
+    "Offer a fresh start"
+   ],
+   [
+    "Прямо обсудить нарушение границы",
+    "Confront the breach directly"
+   ],
+   [
+    "Пока не показывать, как сильно это задело",
+    "Keep the hurt private for now"
+   ]
+  ],
+  "axes": [
+   35,
+   29,
+   28
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 23,
+  "q": [
+   "Важный для тебя человек уезжает надолго. Как попрощаешься?",
+   "Someone dear is moving far away. How will you say goodbye?"
+  ],
+  "options": [
+   [
+    "Скажу то, о чём до сих пор молчал",
+    "Say what I’ve been holding back"
+   ],
+   [
+    "Проведём последний день вдвоём",
+    "Spend the last day together"
+   ],
+   [
+    "Дождусь спокойной минуты для разговора",
+    "Wait until I can speak calmly"
+   ]
+  ],
+  "axes": [
+   22,
+   26,
+   23
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 24,
+  "q": [
+   "После болезни родственника семья устала. Какую часть заботы ты возьмёшь на себя?",
+   "Your family is worn out after a relative’s illness. Which part will you take on?"
+  ],
+  "options": [
+   [
+    "Отменю свой отпуск и дам другим отдохнуть",
+    "Give up my holiday so others can rest"
+   ],
+   [
+    "Возьму постоянные дежурства",
+    "Commit to regular shifts"
+   ],
+   [
+    "Соберу всех и помогу распределить нагрузку",
+    "Bring everyone together to divide the work"
+   ]
+  ],
+  "axes": [
+   18,
+   36,
+   11
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 25,
+  "q": [
+   "Я редко оставляю нового знакомого одного со своими вещами.",
+   "I rarely leave a new acquaintance alone with my belongings."
+  ],
+  "options": [],
+  "axes": [
+   -24
+  ],
+  "weights": [
    1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 26,
+  "q": [
+   "Любимый человек уходит из общего дела из-за конфликта. Что тебе ближе?",
+   "Your partner leaves a shared venture after a dispute. What feels closer?"
+  ],
+  "options": [
+   [
+    "Уйти вместе в знак солидарности",
+    "Leave together in solidarity"
+   ],
+   [
+    "Решить за себя, стоит ли оставаться",
+    "Make my own decision about staying"
+   ]
+  ],
+  "axes": [
+   25,
+   -10
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 27,
+  "q": [
+   "После искреннего извинения я перестаю мысленно возвращаться к обиде.",
+   "After a sincere apology I stop revisiting the hurt."
+  ],
+  "options": [],
+  "axes": [
+   35
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 28,
+  "q": [
+   "У друга годовщина утраты, общей для вас обоих. Как отметишь этот день?",
+   "A friend shares the anniversary of your loss. How will you mark it?"
+  ],
+  "options": [
+   [
+    "Расскажу, чего мне больше всего не хватает",
+    "Share what I miss most"
+   ],
+   [
+    "Возьму на себя тяжёлые для друга дела",
+    "Handle the tasks my friend finds painful"
+   ]
+  ],
+  "axes": [
+   22,
+   -20
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 29,
+  "q": [
+   "Когда близкие зовут меня в общий отпуск, мне жаль расставаться с привычным одиночеством.",
+   "When loved ones invite me on holiday together I miss my usual solitude in advance."
+  ],
+  "options": [],
+  "axes": [
+   -26
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 30,
+  "q": [
+   "Двое детей просят вернуть им отобранные телефоны. На что опереться?",
+   "Two children want their confiscated phones back. What guides you?"
+  ],
+  "options": [
+   [
+    "На то, как каждый пережил наказание",
+    "How each experienced the punishment"
+   ],
+   [
+    "На одинаковые условия для обоих",
+    "The same conditions for both"
+   ]
+  ],
+  "axes": [
+   14,
+   -15
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 31,
+  "q": [
+   "Когда я знакомлю две компании, мне легко найти тему, на которую откликнутся обе.",
+   "When I introduce two groups I readily find a topic that engages both."
+  ],
+  "options": [],
+  "axes": [
+   27
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 32,
+  "q": [
+   "Даже ради любимого человека мне трудно отказаться от единственной возможности увидеть родной дом.",
+   "Even for someone I love I would struggle to give up my only chance to see home."
+  ],
+  "options": [],
+  "axes": [
+   -18
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 33,
+  "q": [
+   "Вы впервые делите с кем-то бюджет. Какой порядок удобнее?",
+   "You share a budget for the first time. What arrangement suits you?"
+  ],
+  "options": [
+   [
+    "Каждый сам распоряжается общей картой",
+    "Each uses the shared card freely"
+   ],
+   [
+    "Заранее согласуем лимиты по категориям",
+    "Agree on spending limits by category"
+   ]
   ],
   "axes": [
    24,
    -9
   ],
-  "q": [
-   "Друг самовольно перенёс встречу тайного клуба. Причину ты знаешь только с его слов. Что дальше?",
-   "A friend moved a secret club meeting without asking. You only have their word for the reason. What now?"
-  ],
-  "options": [
-   [
-    "Доверюсь объяснению и оставлю договорённости в силе",
-    "Trust the explanation and keep our agreement"
-   ],
-   [
-    "Договорюсь, какие решения мы впредь будем принимать только вместе",
-    "Agree on which decisions will require us both from now on"
-   ]
-  ]
- },
- {
-  "id": 21,
   "weights": [
-   1,
-   1
+   0.88,
+   0.88
   ],
-  "axes": [
-   25,
-   -15
-  ],
-  "q": [
-   "В сборной по квиддичу одно свободное место. Старый напарник и новичок одинаково хорошо летают. Что решит выбор?",
-   "One spot remains on the Quidditch team. An old teammate and a newcomer fly equally well. What decides it?"
-  ],
-  "options": [
-   [
-    "На опыт совместной работы с напарником",
-    "My history of working with my teammate"
-   ],
-   [
-    "На результаты одного и того же пробного задания для обоих",
-    "Their results on the same trial task"
-   ]
-  ]
- },
- {
-  "id": 22,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   14,
-   -17
-  ],
-  "q": [
-   "После урока друг снова жалуется на придирки преподавателя зельеварения. С чего начнёшь?",
-   "A friend complains again about the Potions teacher picking on them. How do you begin?"
-  ],
-  "options": [
-   [
-    "Спрошу, что задело сильнее всего",
-    "Ask what hurt the most"
-   ],
-   [
-    "Предложу вместе найти конкретный выход",
-    "Offer to work out a practical next step"
-   ]
-  ]
- },
- {
-  "id": 23,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   20,
-   -27
-  ],
-  "q": [
-   "Первокурсник запутался у движущихся лестниц. Как тебе привычнее помочь?",
-   "A first-year looks lost at the moving staircases. How would you help?"
-  ],
-  "options": [
-   [
-    "Подойду и предложу вместе найти кабинет",
-    "Offer to find the classroom together"
-   ],
-   [
-    "Незаметно попрошу знакомого старосту показать дорогу",
-    "Quietly ask a prefect I know to guide them"
-   ]
-  ]
- },
- {
-  "id": 24,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   18,
-   -16
-  ],
-  "q": [
-   "Друг просит подменить его в совятне в твой единственный выходной. Что перевесит?",
-   "A friend asks you to cover an Owlery shift on your only day off. What carries more weight?"
-  ],
-  "options": [
-   [
-    "Готовность уступить выходной, чтобы выручить друга",
-    "Giving up my day off to help a friend"
-   ],
-   [
-    "Верность решению беречь время на отдых, пока я помогаю искать замену",
-    "Keeping my commitment to rest while helping find cover"
-   ]
-  ]
- },
- {
-  "id": 25,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   23,
-   22
-  ],
-  "q": [
-   "Мне проще прямо сказать о трудных чувствах, если сначала есть время обдумать ответ.",
-   "I find it easier to speak openly about difficult feelings when I have time to think first."
-  ],
-  "options": []
- },
- {
-  "id": 26,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   26,
-   25
-  ],
-  "q": [
-   "После каникул мне хочется прежде всего вернуть наши привычные вечера в гостиной.",
-   "After the holidays I especially want to bring back our usual evenings in the common room."
-  ],
-  "options": []
- },
- {
-  "id": 27,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -24,
-   5
-  ],
-  "q": [
-   "Первые недели в команде я смотрю, совпадают ли слова с делами.",
-   "In a new team I watch whether words match deeds."
-  ],
-  "options": []
- },
- {
-  "id": 28,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   19,
-   17
-  ],
-  "q": [
-   "Когда до матча день, я ставлю игроков на их сильные позиции, даже если они просили попробовать другую роль.",
-   "A day before a match I put players in their strongest positions even if they asked to try something new."
-  ],
-  "options": []
- },
- {
-  "id": 29,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   29,
-   22
-  ],
-  "q": [
-   "Если друг при всех шутит на больную для меня тему, я тут же скажу, что меня это задело.",
-   "If a friend jokes about a sensitive subject in public, I’ll say right away that it hurt me."
-  ],
-  "options": []
- },
- {
-  "id": 30,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -18,
-   31
-  ],
-  "q": [
-   "Я оставляю себе запас даже при срочном сборе денег для знакомого.",
-   "I keep a reserve even during an urgent collection for a friend."
-  ],
-  "options": []
- },
- {
-  "id": 31,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   12,
-   -32
-  ],
-  "q": [
-   "Мне легче принять семейную традицию, если её поддерживают старшие.",
-   "Family traditions are easier to accept when elders uphold them."
-  ],
-  "options": []
- },
- {
-  "id": 32,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   10,
-   25
-  ],
-  "q": [
-   "Даже в давнем партнёрстве мне важно самому решать, какие обязательства я могу продлить.",
-   "Even in a longstanding partnership I want to decide for myself which commitments I can renew."
-  ],
-  "options": []
- },
- {
-  "id": 33,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   20,
-   14
-  ],
-  "q": [
-   "Если заклинание однокурсника при всех даёт осечку, я стараюсь ненадолго отвлечь от него внимание.",
-   "When a classmate’s spell misfires in public I try to take the spotlight off them for a moment."
-  ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 34,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   21,
-   -15
-  ],
   "q": [
-   "Я допускаю исключение из общего срока, если у участника возникли непредвиденные семейные дела.",
-   "I’m open to making a deadline exception for an unexpected family matter."
+   "После предательства мне трудно вновь испытать к человеку теплоту, даже если ущерб возмещён.",
+   "After betrayal I struggle to feel warmth again even when the damage is repaired."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   -35
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 35,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   -26,
-   28
-  ],
   "q": [
-   "После болезненного разговора я скорее уйду гулять без телефона.",
-   "After a painful talk I would take a walk without my phone."
+   "Я сохраняю связь с человеком, с которым мы когда-то прошли через беду, даже если общих интересов уже нет.",
+   "I keep in touch with someone who shared a hardship even once our interests diverge."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   25
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 36,
-  "weights": [
-   1,
-   0.55
+  "q": [
+   "Старый портрет может рассказать только одну историю. Какую попросишь?",
+   "An old portrait can tell just one story. Which will you ask for?"
+  ],
+  "options": [
+   [
+    "Ту, которую ему давно хочется кому-то доверить",
+    "One it has long needed to share"
+   ],
+   [
+    "Ту, которую больше никто не знает",
+    "One nobody else knows"
+   ]
   ],
   "axes": [
-   22,
-   24
+   20,
+   -33
   ],
-  "q": [
-   "Мне легко сказать новому партнёру, чего я боюсь в отношениях.",
-   "I can tell a new partner what scares me about relationships."
+  "weights": [
+   0.88,
+   0.88
   ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 37,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   23,
-   20
-  ],
   "q": [
-   "Когда человек плачет, я даю ему время, прежде чем спросить, какая помощь нужна.",
-   "When someone cries, I give them a moment before asking what help they need."
+   "Когда я ревную, мне проще сослаться на усталость, чем назвать причину.",
+   "When jealous I find it easier to blame fatigue than to name the feeling."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   28
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 38,
-  "weights": [
-   0.66,
-   0.66,
-   0.66
-  ],
-  "axes": [
-   15,
-   25,
-   24
-  ],
   "q": [
-   "Вы поссорились в купе по дороге в Хогвартс. Расставь по важности то, что поможет помириться.",
-   "You’ve fallen out in a train compartment on the way to Hogwarts. Rank what would help you make up."
+   "Ты получил неожиданное признание в любви. Как ответишь?",
+   "Someone unexpectedly declares their love. How do you respond?"
   ],
   "options": [
    [
-    "Справедливо разделить ответственность",
-    "Share responsibility fairly"
+    "Опишу, что чувствую прямо сейчас",
+    "Describe what I feel right now"
    ],
    [
-    "Вспомнить, что нас связывает",
-    "Recall shared bonds"
-   ],
-   [
-    "Снова доверить друг другу важное дело",
-    "Trust each other with something important again"
+    "Возьму паузу, пока уляжется волнение",
+    "Take time for the emotion to settle"
    ]
-  ]
+  ],
+  "axes": [
+   22,
+   -23
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 39,
-  "weights": [
-   1,
-   0.55
+  "q": [
+   "При переезде вдвоём что для тебя важнее сохранить?",
+   "When moving with someone, what would you most like to preserve?"
+  ],
+  "options": [
+   [
+    "Наш общий вечерний ритуал",
+    "Our shared evening ritual"
+   ],
+   [
+    "Место, где могу побыть один",
+    "A space of my own"
+   ],
+   [
+    "Возможность со временем расширить дом",
+    "Room for the home to grow over time"
+   ]
   ],
   "axes": [
-   3,
-   27
+   26,
+   10,
+   7
   ],
-  "q": [
-   "Если в компании поссорились, я на ходу меняю тему так, чтобы никто не потерял лицо.",
-   "When people argue I improvise a change of topic to save face."
+  "weights": [
+   0.72,
+   0.72,
+   0.72
   ],
-  "options": []
+  "kind": "rank",
+  "version": "2.0"
  },
  {
   "id": 40,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   11,
-   -12
-  ],
   "q": [
-   "Староста опаздывает на совет факультета. До отбоя двадцать минут. Твой ход?",
-   "The prefect is late for the house meeting. Twenty minutes until curfew. Your move?"
+   "Через полгода собеседование на двух языках. Как будешь готовиться?",
+   "You have a bilingual interview in six months. How will you prepare?"
   ],
   "options": [
    [
-    "Открою обсуждение и прослежу, чтобы все успели высказаться",
-    "Start the discussion and give everyone time to speak"
+    "Разберу возможные ходы беседы",
+    "Map out how the conversation could unfold"
    ],
    [
-    "Предложу до прихода старосты идти по его плану",
-    "Suggest following the prefect’s agenda until they arrive"
-   ]
-  ]
- },
- {
-  "id": 41,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   8,
-   -23
-  ],
-  "q": [
-   "Тебе предлагают показать всему классу заклинание, которое ты только осваиваешь. Какова первая реакция?",
-   "You’re invited to demonstrate a spell you’re still learning to the whole class. What is your first reaction?"
-  ],
-  "options": [
-   [
-    "Хочу принять вызов, чтобы выйти на новый уровень",
-    "I want to take the challenge and stretch my abilities"
+    "Буду говорить без подготовки с незнакомцами",
+    "Practise unscripted conversations with strangers"
    ],
    [
-    "Хочу дать первому волнению улечься, чтобы взвесить свои силы",
-    "I want to let the initial rush pass before weighing my abilities"
+    "Отшлифую произношение сложных слов",
+    "Perfect my pronunciation of difficult words"
    ]
-  ]
- },
- {
-  "id": 42,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   13,
-   -19
-  ],
-  "q": [
-   "Ваше изобретение победило на конкурсе в Косом переулке. У тебя минута на сцене. Чему её посвятишь?",
-   "Your invention won a contest in Diagon Alley. You have a minute on stage. How will you use it?"
-  ],
-  "options": [
-   [
-    "Расскажу, в чём именно состоял мой вклад",
-    "Explain my personal contribution"
-   ],
-   [
-    "Обращусь к тем в зале, чьи связи помогут следующему этапу",
-    "Appeal to people whose contacts could help the next stage"
-   ]
-  ]
- },
- {
-  "id": 43,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   29,
-   -27
-  ],
-  "q": [
-   "На уроке профессор приписал твою догадку соседу по парте. Как вернёшь авторство?",
-   "A professor credits your desk mate with your insight. How do you reclaim it?"
-  ],
-  "options": [
-   [
-    "Поправлю преподавателя при всех",
-    "Correct the professor in front of everyone"
-   ],
-   [
-    "Поговорю с преподавателем после урока",
-    "Speak to the professor after class"
-   ]
-  ]
- },
- {
-  "id": 44,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   32,
-   -2
-  ],
-  "q": [
-   "Из-за нового школьного указа ваш кружок остался без помещения. На что потратишь неделю?",
-   "A new school decree cost your society its meeting room. How will you spend the week?"
-  ],
-  "options": [
-   [
-    "Соберу ребят, чтобы добиться пересмотра указа",
-    "Gather students to challenge the decree"
-   ],
-   [
-    "Придумаю формат встреч, который впишется в новые правила",
-    "Design meetings that fit the new rules"
-   ]
-  ]
- },
- {
-  "id": 45,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   9,
-   2
-  ],
-  "q": [
-   "Даже когда я доверяю исполнителю, мне важно согласовать точки проверки промежуточных результатов.",
-   "Even when I trust the person doing the work, I want to agree on checkpoints."
-  ],
-  "options": []
- },
- {
-  "id": 46,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -11,
-   1
-  ],
-  "q": [
-   "На встрече команды мне интереснее разбирать расчёты, чем вести обсуждение.",
-   "In a team meeting I prefer analyzing the figures to chairing the discussion."
-  ],
-  "options": []
- },
- {
-  "id": 47,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   12,
-   31
-  ],
-  "q": [
-   "На первом занятии с незнакомыми магическими существами указания профессора снижают мою тревогу.",
-   "In my first lesson with unfamiliar magical creatures, the professor’s instructions put me at ease."
-  ],
-  "options": []
- },
- {
-  "id": 48,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   7,
-   -13
-  ],
-  "q": [
-   "Я легко отдам публичное выступление коллеге ради работы над планом на год.",
-   "I would give a colleague the spotlight to work on a year plan."
-  ],
-  "options": []
- },
- {
-  "id": 49,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   19,
-   17
-  ],
-  "q": [
-   "При распределении срочной работы я в первую очередь смотрю, кто быстрее справится с каждой задачей.",
-   "When assigning urgent work, I first consider who can finish each task fastest."
-  ],
-  "options": []
- },
- {
-  "id": 50,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   14,
-   23
-  ],
-  "q": [
-   "Прежде чем возразить декану, я пробую мысленно объяснить его позицию.",
-   "Before challenging the head of my house I try to explain their position to myself."
-  ],
-  "options": []
- },
- {
-  "id": 51,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   10,
-   -12
-  ],
-  "q": [
-   "Я сверю совет признанного эксперта с личным опытом, даже если это задержит решение.",
-   "I test expert advice against experience even if it costs time."
-  ],
-  "options": []
- },
- {
-  "id": 52,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -9,
-   30
-  ],
-  "q": [
-   "Мне интересно видеть, как команда меняет мой план без согласования.",
-   "I enjoy seeing a team transform my plan without checking in."
-  ],
-  "options": []
- },
- {
-  "id": 53,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   8,
-   11
-  ],
-  "q": [
-   "Мне хотелось бы отвечать за весь факультет в качестве старосты.",
-   "I would enjoy taking responsibility for my whole house as a prefect."
-  ],
-  "options": []
- },
- {
-  "id": 54,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -19,
-   20
-  ],
-  "q": [
-   "Если участнику трудно работать в общем темпе, я скорее изменю график под него, чем перераспределю его задачи.",
-   "If a teammate struggles with the pace, I’d sooner adjust the schedule for them than reassign their tasks."
-  ],
-  "options": []
- },
- {
-  "id": 55,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   6,
-   32
-  ],
-  "q": [
-   "Обдумав последствия, я готов подписать обращение против решения руководства, даже если это осложнит продвижение.",
-   "After weighing the consequences I would sign a petition against management’s decision even if it cost me a promotion."
-  ],
-  "options": []
- },
- {
-  "id": 56,
-  "weights": [
-   1,
-   0.55
   ],
   "axes": [
    2,
-   5
+   3,
+   34
   ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 41,
   "q": [
-   "Перед переговорами я изучаю, кто на встречах обычно меняет мнение группы.",
-   "Before talks I study who tends to shift the room."
+   "Одна и та же стипендия привлекает по разным причинам. Что важнее для тебя?",
+   "The same scholarship appeals for different reasons. Which matters to you?"
   ],
-  "options": []
+  "options": [
+   [
+    "Она открывает путь к более высокой должности",
+    "It opens a path to a senior position"
+   ],
+   [
+    "Само присуждение станет признанием заслуг",
+    "Winning it would recognise my work"
+   ],
+   [
+    "Даст доступ к закрытым коллекциям",
+    "It gives access to private collections"
+   ]
+  ],
+  "axes": [
+   8,
+   13,
+   33
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
+ },
+ {
+  "id": 42,
+  "q": [
+   "В рукописи пропущена страница. Чем займёшься с удовольствием?",
+   "A manuscript is missing a page. Which task would you enjoy?"
+  ],
+  "options": [
+   [
+    "Выведу содержание из логики соседних глав",
+    "Infer its contents from the surrounding chapters"
+   ],
+   [
+    "Поищу отпечатки букв на следующем листе",
+    "Look for impressions on the next sheet"
+   ],
+   [
+    "Напишу свой вариант пропуска",
+    "Write my own missing page"
+   ]
+  ],
+  "axes": [
+   1,
+   5,
+   4
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 43,
+  "q": [
+   "Вы создаёте студенческую лабораторию. Какую задачу выберешь?",
+   "You’re founding a student lab. Which job do you want?"
+  ],
+  "options": [
+   [
+    "Найти людей, чьи связи откроют нам двери",
+    "Recruit people whose contacts open doors"
+   ],
+   [
+    "Определить общее направление",
+    "Set the direction"
+   ],
+   [
+    "Отвечать за качество данных",
+    "Be accountable for data quality"
+   ]
+  ],
+  "axes": [
+   19,
+   11,
+   36
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 44,
+  "q": [
+   "В школе учат методу, который тебе неудобен. Как поступишь?",
+   "Your school teaches a method that feels awkward. What do you do?"
+  ],
+  "options": [
+   [
+    "Дам наставнику время убедить меня",
+    "Give my mentor time to persuade me"
+   ],
+   [
+    "Буду заниматься по собственной системе",
+    "Study with my own system"
+   ],
+   [
+    "Предложу отменить обязательный метод для всех",
+    "Ask that the requirement be lifted for everyone"
+   ]
+  ],
+  "axes": [
+   12,
+   10,
+   32
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 45,
+  "q": [
+   "Я повторяю уже освоенный приём ради едва заметного улучшения.",
+   "I repeat a familiar technique for an almost imperceptible improvement."
+  ],
+  "options": [],
+  "axes": [
+   34
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 46,
+  "q": [
+   "У соперника появился сильный новый ход. Как ответишь на турнире?",
+   "A rival has a powerful new move. How will you respond at the tournament?"
+  ],
+  "options": [
+   [
+    "Подготовлю ловушку на несколько ходов вперёд",
+    "Prepare a trap several moves ahead"
+   ],
+   [
+    "Испытаю смелый ответ впервые прямо в финале",
+    "Try a daring reply for the first time in the final"
+   ]
+  ],
+  "axes": [
+   2,
+   -6
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 47,
+  "q": [
+   "Если устройство работает, мне обычно незачем выяснять, как оно устроено.",
+   "If a device works I rarely feel the need to know how."
+  ],
+  "options": [],
+  "axes": [
+   -33
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 48,
+  "q": [
+   "Можно выбрать научного руководителя. К кому пойдёшь?",
+   "Which research supervisor would you choose?"
+  ],
+  "options": [
+   [
+    "К тому, чьи ученики выигрывают конкурсы",
+    "One whose students win competitions"
+   ],
+   [
+    "К тому, кто поощряет самые странные замыслы",
+    "One who welcomes bizarre ideas"
+   ]
+  ],
+  "axes": [
+   8,
+   -4
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 49,
+  "q": [
+   "Мне интересно заново стать новичком, когда моя специальность меняется.",
+   "I enjoy becoming a beginner again as my field changes."
+  ],
+  "options": [],
+  "axes": [
+   30
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 50,
+  "q": [
+   "Перед выставкой потеряли инструменты. Как спасти экспонат?",
+   "Tools go missing just before a show. How do you save the exhibit?"
+  ],
+  "options": [
+   [
+    "Соберу приспособление из упаковки",
+    "Improvise a tool from packing material"
+   ],
+   [
+    "Покажу только готовую часть",
+    "Exhibit only the finished portion"
+   ]
+  ],
+  "axes": [
+   3,
+   -17
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 51,
+  "q": [
+   "Известная фамилия на обложке редко влияет на моё доверие к учебнику.",
+   "A famous name on the cover rarely affects my trust in a textbook."
+  ],
+  "options": [],
+  "axes": [
+   -12
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 52,
+  "q": [
+   "В профессиональном клубе я первым делом узнаю, кто может представить меня нужным людям.",
+   "In a professional society I first identify who could introduce me to the right people."
+  ],
+  "options": [],
+  "axes": [
+   19
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 53,
+  "q": [
+   "Если доказательство слишком длинное, я охотно принимаю на веру интуитивное объяснение.",
+   "When a proof runs long I readily accept an intuitive explanation."
+  ],
+  "options": [],
+  "axes": [
+   -1
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 54,
+  "q": [
+   "Ты ведёшь дневник наблюдений за звёздами. Что приносит больше радости?",
+   "You keep a stargazing log. What brings more joy?"
+  ],
+  "options": [
+   [
+    "Уловить едва заметную перемену за ночь",
+    "Catching a tiny change overnight"
+   ],
+   [
+    "Представить, как записи пригодятся через поколение",
+    "Imagining their use a generation from now"
+   ]
+  ],
+  "axes": [
+   5,
+   -7
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 55,
+  "q": [
+   "После неудачи мне нравится возвращаться к самым простым упражнениям.",
+   "After a setback I enjoy returning to basic exercises."
+  ],
+  "options": [],
+  "axes": [
+   34
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 56,
+  "q": [
+   "Мне комфортно, когда ученики превосходят меня и забывают назвать своего учителя.",
+   "I am comfortable when students surpass me and forget to name their teacher."
+  ],
+  "options": [],
+  "axes": [
+   -13
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 57,
-  "weights": [
-   1,
-   0
+  "q": [
+   "Чары перевода исчезают посреди переговоров. Что выберешь?",
+   "Translation magic fails mid-negotiation. What do you do?"
+  ],
+  "options": [
+   [
+    "Продолжу рисунками и жестами",
+    "Carry on with sketches and gestures"
+   ],
+   [
+    "Приостановлю встречу, чтобы избежать ошибки",
+    "Pause to avoid a misunderstanding"
+   ]
   ],
   "axes": [
-   -27,
-   16
+   3,
+   -31
   ],
-  "q": [
-   "Даже ради важной сделки я сохраню привычный прямой тон.",
-   "Even for a big deal I keep my usual direct tone."
+  "weights": [
+   0.88,
+   0.88
   ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 58,
-  "weights": [
-   1,
-   0.75
+  "q": [
+   "Книга отвечает на любой вопрос, но записывает имя читателя навсегда. О чём задумаешься?",
+   "A book answers anything but records your name forever. What weighs on you?"
+  ],
+  "options": [
+   [
+    "О тайне, которую наконец можно разгадать",
+    "A mystery I could finally solve"
+   ],
+   [
+    "О том, какие вопросы я не вправе задавать",
+    "Which questions I have no right to ask"
+   ],
+   [
+    "О том, кто получит доступ к записи",
+    "Who controls access to the record"
+   ]
   ],
   "axes": [
-   4,
-   15
+   33,
+   16,
+   9
   ],
-  "q": [
-   "Мне интересно придумать новый способ дать тихим участникам равный голос.",
-   "I enjoy devising ways to give quiet members equal voice."
+  "weights": [
+   0.72,
+   0.72,
+   0.72
   ],
-  "options": []
+  "kind": "rank",
+  "version": "2.0"
  },
  {
   "id": 59,
-  "weights": [
-   0.66,
-   0.66,
-   0.66
-  ],
-  "axes": [
-   9,
-   11,
-   13
-  ],
   "q": [
-   "Ты капитан сборной по квиддичу. Расставь по важности то, что привлекает в этой роли.",
-   "You captain the Quidditch team. Rank what appeals to you about this role."
+   "При обучении в группе я предпочитаю, чтобы общей целью занимался кто-то другой.",
+   "In group learning I prefer someone else to lead the common effort."
   ],
-  "options": [
-   [
-    "Следить за подготовкой каждого игрока",
-    "Oversee every player’s preparation"
-   ],
-   [
-    "Определять тактику команды",
-    "Set the team’s tactics"
-   ],
-   [
-    "Представлять команду на награждении",
-    "Represent the team at the awards"
-   ]
-  ]
+  "options": [],
+  "axes": [
+   -11
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 60,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   18,
-   -7
-  ],
   "q": [
-   "Ты копишь на курс целительства. Дома срочно нужно чинить крышу. Как поступишь?",
-   "You’re saving for a healing course. The roof at home urgently needs repairs. What will you do?"
+   "Тебе предлагают руководство изданием с условием оставить спорного автора. Что оценишь прежде всего?",
+   "You can lead a journal if you retain a controversial writer. What do you weigh first?"
   ],
   "options": [
    [
-    "Отдам накопления, отложу учёбу",
-    "Give my savings and delay study"
+    "Сохраню ли право последнего слова",
+    "Whether I keep final say"
    ],
    [
-    "Сохраню план учёбы, помогу руками",
-    "Keep the course and help with labor"
+    "Какие двери откроет его имя",
+    "What doors their name will open"
+   ],
+   [
+    "Какая уступка приемлема в этих условиях",
+    "What concession is acceptable here"
    ]
-  ]
+  ],
+  "axes": [
+   9,
+   19,
+   21
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
  },
  {
   "id": 61,
+  "q": [
+   "За законную жалобу соседу грозит выселение. Как поможешь?",
+   "A neighbour risks eviction over a lawful complaint. How will you help?"
+  ],
+  "options": [
+   [
+    "Откажусь от сделки, требующей молчания",
+    "Refuse a deal that requires silence"
+   ],
+   [
+    "Организую протест против порядка выселения",
+    "Organise resistance to the eviction policy"
+   ],
+   [
+    "Найду доступное жильё на случай переезда",
+    "Find affordable backup housing"
+   ]
+  ],
+  "axes": [
+   16,
+   32,
+   17
+  ],
   "weights": [
-   1,
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 62,
+  "q": [
+   "Оппонент публично задел твою семью. На чём сосредоточишься?",
+   "An opponent insults your family in public. What will you focus on?"
+  ],
+  "options": [
+   [
+    "Не дать гневу управлять голосом",
+    "Keeping anger out of my voice"
+   ],
+   [
+    "Потребовать объяснений здесь же",
+    "Demanding an explanation on the spot"
+   ],
+   [
+    "Выбрать момент, когда ответ будет весомее",
+    "Timing my reply for greatest impact"
+   ]
+  ],
+  "axes": [
+   23,
+   29,
+   2
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 63,
+  "q": [
+   "Боггарт может показать твой страх перед товарищами. Что важно перед занятием?",
+   "A magical creature might show your fear to classmates. What matters before the lesson?"
+  ],
+  "options": [
+   [
+    "Право не объяснять, что они увидят",
+    "The right to keep the meaning private"
+   ],
+   [
+    "Возможность остановить опыт",
+    "A way to stop the exercise"
+   ],
+   [
+    "Шанс встретиться со страхом лицом к лицу",
+    "A chance to face my fear directly"
+   ]
+  ],
+  "axes": [
+   28,
+   31,
+   6
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 64,
+  "q": [
+   "Партнёр нарушил договор под давлением, которого ты не знал. Что меняется?",
+   "A partner broke an agreement under pressure you knew nothing about. What changes?"
+  ],
+  "options": [
+   [
+    "Пересмотрю сам способ сотрудничества",
+    "Rethink how we work together"
+   ],
+   [
+    "Мне станет легче простить поступок",
+    "Forgiveness will come more easily"
+   ],
+   [
+    "Сверю наше решение с похожими случаями",
+    "Check our decision against similar cases"
+   ]
+  ],
+  "axes": [
+   30,
+   35,
+   15
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 65,
+  "q": [
+   "Я спокойно оставляю дело преемнику, даже если больше не смогу вмешаться.",
+   "I can hand over a project calmly even when I can never intervene again."
+  ],
+  "options": [],
+  "axes": [
+   -9
+  ],
+  "weights": [
    1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 66,
+  "q": [
+   "Для освобождения пленника достаточно дать обещание, которое нельзя выполнить. Какая мысль тебе ближе?",
+   "Freeing a captive requires a promise you cannot keep. Which thought resonates?"
+  ],
+  "options": [
+   [
+    "Крайние обстоятельства меняют границы допустимого",
+    "Extreme circumstances change what is acceptable"
+   ],
+   [
+    "Слово сохраняет силу даже под давлением",
+    "A promise binds even under pressure"
+   ]
   ],
   "axes": [
    21,
    -16
   ],
-  "q": [
-   "До поездки в Хогсмид день, а разрешения уже не принимают. Что выберешь?",
-   "The Hogsmeade trip is tomorrow and permission slips are closed. What will you do?"
-  ],
-  "options": [
-   [
-    "Попрошу рассмотреть мою ситуацию в виде исключения",
-    "Ask for an exception based on my circumstances"
-   ],
-   [
-    "Перенесу поездку, чтобы соблюсти общий порядок",
-    "Reschedule to follow the same procedure as everyone else"
-   ]
-  ]
- },
- {
-  "id": 62,
   "weights": [
-   1,
-   1
+   0.88,
+   0.88
   ],
-  "axes": [
-   15,
-   -25
-  ],
-  "q": [
-   "Ваш факультет нарушил запрет, который обходят и остальные. На чём сосредоточишься на школьном совете?",
-   "Your house broke a rule others often ignore. What will you focus on at the school council?"
-  ],
-  "options": [
-   [
-    "На одинаковой проверке всех факультетов",
-    "Applying the same scrutiny to every house"
-   ],
-   [
-    "На защите своих с учётом того, как все привыкли поступать",
-    "Defending my house in light of common practice"
-   ]
-  ]
- },
- {
-  "id": 63,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   20,
-   -6
-  ],
-  "q": [
-   "По пути к гнезду гиппогрифа друг остался передохнуть с лесничим. До темноты можно успеть к гнезду и обратно. Что выберешь?",
-   "On a hike to a hippogriff nest, a friend stops to rest with the gamekeeper. You can still get there and back by dark. What will you do?"
-  ],
-  "options": [
-   [
-    "Останусь рядом, чтобы поддержать друга",
-    "Stay to keep my friend company"
-   ],
-   [
-    "Попробую увидеть гнездо, пока есть шанс",
-    "Try to see the nest while I can"
-   ]
-  ]
- },
- {
-  "id": 64,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   17,
-   -14
-  ],
-  "q": [
-   "В больничном крыле нужна помощь на вечер. Обе задачи одинаково важны. Какая тебе ближе?",
-   "The hospital wing needs help tonight. Both tasks matter equally. Which suits you?"
-  ],
-  "options": [
-   [
-    "Сверить запасы зелий со списком назначений",
-    "Check potion stocks against prescriptions"
-   ],
-   [
-    "Узнать у новых пациентов, что их тревожит",
-    "Ask new patients what’s worrying them"
-   ]
-  ]
- },
- {
-  "id": 65,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   12,
-   -21
-  ],
-  "q": [
-   "Если в правилах есть спорный пункт, я предпочитаю дождаться решения комиссии, прежде чем делать исключение.",
-   "When a rule is disputed, I prefer to wait for the committee’s ruling before making an exception."
-  ],
-  "options": []
- },
- {
-  "id": 66,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   31,
-   -18
-  ],
-  "q": [
-   "Даже для близкого человека мне трудно стать поручителем, если для этого придётся поставить под угрозу свой резерв на непредвиденные расходы.",
-   "Even for someone close, I hesitate to guarantee a loan if it puts my emergency savings at risk."
-  ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 67,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   19,
-   -15
-  ],
   "q": [
-   "Если премии на всех не хватает, я бы в первую очередь поощрил тех, без кого сложнее завершить проект.",
-   "If the bonus pool is limited, I’d prioritize people whose departure would make the project hardest to finish."
+   "Мне проще переждать провокацию, чем открыто возразить обидчику.",
+   "I would sooner let a provocation pass than confront the offender."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   -29
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 68,
-  "weights": [
-   1,
-   0.55
+  "q": [
+   "Соперник предлагает временный союз. Что сделает его привлекательным?",
+   "A rival proposes a temporary alliance. What would make it appealing?"
+  ],
+  "options": [
+   [
+    "Возможность воспользоваться его влиянием",
+    "The chance to draw on their influence"
+   ],
+   [
+    "Возможность поверить ему на слово",
+    "The chance to take them at their word"
+   ]
   ],
   "axes": [
-   22,
-   -28
+   19,
+   -24
   ],
-  "q": [
-   "Мне важно рассказать близким, чего мне стоила уступка.",
-   "I want loved ones to know what a concession cost me."
+  "weights": [
+   0.88,
+   0.88
   ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
   "id": 69,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -17,
-   4
-  ],
   "q": [
-   "Я сохраню странный фрагмент спектакля, даже если без него проще продать билеты.",
-   "I would keep a strange scene even if cutting it sells tickets."
+   "Даже в безобидной игре я заранее выясняю, как выйти из неё без потерь.",
+   "Even in a harmless game I check how to leave without loss."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   31
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
   "id": 70,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   24,
-   30
-  ],
   "q": [
-   "Если напарник просит поменяться ролями перед стартом, мне легко согласиться.",
-   "I can swap roles at a partner’s request just before the start."
-  ],
-  "options": []
- },
- {
-  "id": 71,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   30,
-   23
-  ],
-  "q": [
-   "Если на школьном пиру мне дадут вдвое меньше времени на речь, я сумею на ходу её сократить и говорить спокойно.",
-   "If my speaking time at the school feast is halved, I can trim my speech on the spot and keep my voice steady."
-  ],
-  "options": []
- },
- {
-  "id": 72,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   21,
-   20
-  ],
-  "q": [
-   "Я могу отступить от обещания хранить тайну, если это единственный способ найти для человека необходимую помощь.",
-   "I may make an exception to a promise of secrecy if it’s the only way to get someone the help they need."
-  ],
-  "options": []
- },
- {
-  "id": 73,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   25,
-   18
-  ],
-  "q": [
-   "Ради давнего друга я пропущу редкую встречу с любимым игроком в квиддич.",
-   "For an old friend I’d miss a rare chance to meet my favourite Quidditch player."
-  ],
-  "options": []
- },
- {
-  "id": 74,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -6,
-   2
-  ],
-  "q": [
-   "Даже в спешке я проверю, куда ведёт тайный ход, прежде чем вести за собой младших.",
-   "Even in a hurry I’ll check where a secret passage leads before taking younger students through it."
-  ],
-  "options": []
- },
- {
-  "id": 75,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   26,
-   -8
-  ],
-  "q": [
-   "Я откажусь от престижного места ради возможности чаще видеть семью.",
-   "I would turn down prestige to see family more often."
-  ],
-  "options": []
- },
- {
-  "id": 76,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   29,
-   15
-  ],
-  "q": [
-   "Если очередь движется по знакомству, я задам вопрос вслух.",
-   "If connections jump the queue I speak up."
-  ],
-  "options": []
- },
- {
-  "id": 77,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   11,
-   -10
-  ],
-  "q": [
-   "Если большинство выбрало другой план, я всё равно готов координировать его выполнение.",
-   "Even if the majority chooses a different plan, I’m willing to coordinate the work."
-  ],
-  "options": []
- },
- {
-  "id": 78,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   7,
-   21
-  ],
-  "q": [
-   "Ради долгосрочного соглашения я готов сегодня уступить в споре о том, как применять правило.",
-   "For the sake of a long-term agreement I’m willing to compromise today on how a rule is applied."
-  ],
-  "options": []
- },
- {
-  "id": 79,
-  "weights": [
-   0.66,
-   0.66,
-   0.66
-  ],
-  "axes": [
-   18,
-   31,
-   16
-  ],
-  "q": [
-   "Мастерскую волшебных палочек срочно закрывают на ремонт. Расставь задачи по важности.",
-   "The wand workshop is closing for urgent repairs. Rank these tasks."
+   "Запрещено обсуждать провал экспедиции до вердикта комиссии. Что тебе ближе?",
+   "Discussion of a failed expedition is banned pending review. Which feels closer?"
   ],
   "options": [
    [
-    "Отложить вывоз своих вещей ради помощи соседу",
-    "Delay moving my things to help a neighbor"
+    "Оспорить запрет на обсуждение",
+    "Contest the ban on discussion"
    ],
    [
-    "Проверить, безопасен ли путь для переноски груза",
-    "Check that the route is safe for carrying loads"
-   ],
-   [
-    "Сдержать обещание вернуть все взятые инструменты лично",
-    "Keep my promise to return borrowed tools in person"
+    "Принять решение комиссии о паузе",
+    "Accept the panel’s request for silence"
    ]
-  ]
- },
- {
-  "id": 80,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   30,
-   -1
-  ],
-  "q": [
-   "За час до школьного спектакля исчезла зачарованная декорация. Чем займёшься сначала?",
-   "An enchanted set piece disappears an hour before the school play. What comes first?"
-  ],
-  "options": [
-   [
-    "Перестроить сцену под то, что есть",
-    "Adapt the scene to what remains"
-   ],
-   [
-    "Восстановить цепочку событий",
-    "Reconstruct events"
-   ]
-  ]
- },
- {
-  "id": 81,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   3,
-   -5
-  ],
-  "q": [
-   "Во время интервью для «Ежедневного пророка» тебе задают неожиданный вопрос. С чего начнёшь?",
-   "A Daily Prophet reporter asks an unexpected question. How do you respond?"
-  ],
-  "options": [
-   [
-    "Подхвачу первую ассоциацию",
-    "Follow my first association"
-   ],
-   [
-    "Присмотрюсь к реакции ведущего",
-    "Watch the interviewer"
-   ]
-  ]
- },
- {
-  "id": 82,
-  "weights": [
-   1,
-   1
-  ],
-  "axes": [
-   28,
-   -26
-  ],
-  "q": [
-   "После разгромного поражения на поле для квиддича команда собирается в раздевалке. Куда тебя тянет?",
-   "After a crushing Quidditch defeat the team gathers in the changing room. Where do you want to be?"
-  ],
-  "options": [
-   [
-    "Туда, где можно скрыть разочарование",
-    "Somewhere to hide disappointment"
-   ],
-   [
-    "К тем, кто пережил это со мной",
-    "To those who shared it"
-   ]
-  ]
- },
- {
-  "id": 83,
-  "weights": [
-   1,
-   1
   ],
   "axes": [
    32,
-   -4
+   -12
   ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 71,
   "q": [
-   "Редактор школьной газеты вычеркнул концовку твоей статьи. Что сделаешь?",
-   "The school paper’s editor cuts your final paragraph. What do you do?"
+   "При неожиданном обвинении я часто отвечаю раньше, чем успеваю успокоиться.",
+   "When accused unexpectedly I often reply before calming down."
+  ],
+  "options": [],
+  "axes": [
+   -23
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 72,
+  "q": [
+   "Чтобы снять проклятие с деревни, можно взять его на себя или получить власть над защитными чарами. Что предпочтёшь?",
+   "You can lift a village curse by bearing it yourself or gaining command of its defences. Which do you prefer?"
   ],
   "options": [
    [
-    "Постараюсь вернуть исходный финал",
-    "Push to restore the original ending"
+    "Управлять защитой и определять её условия",
+    "Control the defences and set their terms"
    ],
    [
-    "Найду способ передать ту же мысль в начале статьи",
-    "Find a way to make the same point in the opening"
+    "Принять проклятие на себя",
+    "Bear the curse myself"
    ]
-  ]
- },
- {
-  "id": 84,
-  "weights": [
-   1,
-   0
   ],
   "axes": [
-   -23,
-   22
+   9,
+   -18
   ],
-  "q": [
-   "При неожиданной победе мои чувства видны раньше, чем я подбираю слова.",
-   "After a surprise win my feelings show before I find words."
+  "weights": [
+   0.88,
+   0.88
   ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
-  "id": 85,
-  "weights": [
-   1,
-   0
+  "id": 73,
+  "q": [
+   "После поражения я позволяю сопернику увидеть мои слёзы.",
+   "After losing I let my opponent see my tears."
   ],
+  "options": [],
   "axes": [
-   1,
-   -24
+   -28
   ],
-  "q": [
-   "Получив анонимное письмо с совой, я сначала сверю предупреждение с другими источниками.",
-   "If an owl brings an unsigned warning, I check it against other sources first."
+  "weights": [
+   1
   ],
-  "options": []
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
-  "id": 86,
-  "weights": [
-   1,
-   0.55
+  "id": 74,
+  "q": [
+   "Я допускаю использование чужой тайны для предотвращения серьёзной несправедливости.",
+   "I could use a confidence to prevent serious injustice."
   ],
+  "options": [],
   "axes": [
-   -3,
-   2
+   21
   ],
-  "q": [
-   "Мне легче выступать по заранее написанному тексту, даже если зал скучает.",
-   "I prefer a script even when the audience gets bored."
+  "weights": [
+   1
   ],
-  "options": []
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
-  "id": 87,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -7,
-   17
-  ],
+  "id": 75,
   "q": [
-   "Под давлением я решаю ту проблему, которую можно закрыть сегодня.",
-   "Under pressure I solve what can be finished today."
+   "Начальник высмеивает чужой акцент. Что ближе к твоей реакции?",
+   "A manager mocks someone’s accent. What is closer to your reaction?"
   ],
-  "options": []
- },
- {
-  "id": 88,
-  "weights": [
-   1,
-   0.55
+  "options": [
+   [
+    "Рискну своим положением и вмешаюсь",
+    "Risk my standing by intervening"
+   ],
+   [
+    "Сменю тон беседы так, чтобы шутка заглохла",
+    "Shift the tone so the joke dies away"
+   ]
   ],
   "axes": [
    6,
-   8
+   -27
   ],
-  "q": [
-   "Мне интересно проверить предел своих сил на глазах у лучших дуэлянтов школы.",
-   "I’d like to test my limits in front of the school’s best duellists."
+  "weights": [
+   0.88,
+   0.88
   ],
-  "options": []
+  "kind": "pair",
+  "version": "2.0"
  },
  {
-  "id": 89,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   -30,
-   9
-  ],
+  "id": 76,
   "q": [
-   "После внезапной отмены я сначала пытаюсь вернуть прежний порядок.",
-   "After a sudden cancellation I try to restore the previous order first."
+   "Даже в разгар соперничества мне неприятно извлекать выгоду из чужого тщеславия.",
+   "Even in fierce competition I dislike exploiting vanity."
   ],
-  "options": []
+  "options": [],
+  "axes": [
+   -19
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
  },
  {
-  "id": 90,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   -13,
-   10
-  ],
+  "id": 77,
   "q": [
-   "Если никто не узнает о моей работе, мне легче следовать своему вкусу.",
-   "When work is anonymous I follow my own taste more easily."
-  ],
-  "options": []
- },
- {
-  "id": 91,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   27,
-   -29
-  ],
-  "q": [
-   "В прямом эфире волшебного радио я смогу превратить резкое обвинение в повод для спокойного разговора.",
-   "Live on wizarding radio, I could turn a sharp accusation into a chance for calm discussion."
-  ],
-  "options": []
- },
- {
-  "id": 92,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   5,
-   28
-  ],
-  "q": [
-   "В незнакомом зале я успеваю заметить чужую тревогу, скрывая свою.",
-   "In a strange room I notice others’ anxiety while hiding mine."
-  ],
-  "options": []
- },
- {
-  "id": 93,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   -12,
-   32
-  ],
-  "q": [
-   "Если ведущий требует заранее согласованного ответа, я скажу своими словами.",
-   "When a host demands a prepared answer I use my own words."
-  ],
-  "options": []
- },
- {
-  "id": 94,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   11,
-   9
-  ],
-  "q": [
-   "При аварии я готов координировать помощь, даже если рядом уже есть тот, кто начал действовать.",
-   "In an emergency I’m willing to coordinate help even if someone else has already taken the initiative."
-  ],
-  "options": []
- },
- {
-  "id": 95,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   -4,
-   19
-  ],
-  "q": [
-   "В кризис мне проще распределить роли по знакомой схеме, чем придумывать новую структуру команды.",
-   "In a crisis I prefer assigning roles using a familiar method to inventing a new team structure."
-  ],
-  "options": []
- },
- {
-  "id": 96,
-  "weights": [
-   1,
-   0
-  ],
-  "axes": [
-   -9,
-   3
-  ],
-  "q": [
-   "На сорванной встрече я могу просто начать разговор без повестки.",
-   "I can restart a disrupted meeting without an agenda."
-  ],
-  "options": []
- },
- {
-  "id": 97,
-  "weights": [
-   1,
-   0.75
-  ],
-  "axes": [
-   14,
-   -28
-  ],
-  "q": [
-   "Чтобы поддержать первокурсника перед распределением, я расскажу, как мне самому было страшно.",
-   "To reassure a first-year before the Sorting, I’ll tell them how frightened I was."
-  ],
-  "options": []
- },
- {
-  "id": 98,
-  "weights": [
-   1,
-   0.55
-  ],
-  "axes": [
-   25,
-   -8
-  ],
-  "q": [
-   "Мне трудно принять предложение о повышении, если из-за моего ухода придётся надолго отложить общий проект.",
-   "I hesitate to accept a promotion if leaving would put our joint project on hold for a long time."
-  ],
-  "options": []
- },
- {
-  "id": 99,
-  "weights": [
-   0.66,
-   0.66,
-   0.66
-  ],
-  "axes": [
-   10,
-   20,
-   7
-  ],
-  "q": [
-   "Завтра ты покидаешь Хогвартс. Что важнее всего сохранить, если всё придётся начать заново?",
-   "Tomorrow you leave Hogwarts. What matters most to keep if you have to start over?"
+   "Друг подставил тебя, чтобы скрыть свой промах. Что нужно в первую очередь?",
+   "A friend made you take the blame for their mistake. What do you need first?"
   ],
   "options": [
    [
-    "Свободу решать",
-    "Freedom to choose"
+    "Добиться прямого разговора о поступке",
+    "Confront the act directly"
    ],
    [
-    "Способность помогать",
-    "Ability to help"
-   ],
-   [
-    "Дальний ориентир",
-    "A distant goal"
+    "Понять, чего друг так боялся",
+    "Understand what scared them so much"
    ]
-  ]
+  ],
+  "axes": [
+   29,
+   -14
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 78,
+  "q": [
+   "Даже когда запрет выгоден мне, я готов выступить против него, если он лишает других голоса.",
+   "I will oppose a ban that silences others even if it benefits me."
+  ],
+  "options": [],
+  "axes": [
+   32
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 79,
+  "q": [
+   "В убежище гаснет свет. Что сделаешь, пока работает аварийная лампа?",
+   "The shelter goes dark. What will you do while the emergency lamp lasts?"
+  ],
+  "options": [
+   [
+    "Намечу порядок действий на всю ночь",
+    "Plan the night in stages"
+   ],
+   [
+    "Соберу людей и распределю задачи",
+    "Gather everyone and assign tasks"
+   ],
+   [
+    "Останусь рядом с теми, кому страшнее всех",
+    "Stay with those who are most afraid"
+   ]
+  ],
+  "axes": [
+   2,
+   11,
+   20
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "extremes",
+  "version": "2.0"
+ },
+ {
+  "id": 80,
+  "q": [
+   "После пожара библиотеку придётся восстанавливать. Что готов обещать?",
+   "A library needs rebuilding after a fire. What can you promise?"
+  ],
+  "options": [
+   [
+    "Отвечать за учёт каждой пожертвованной книги",
+    "Account for every donated book"
+   ],
+   [
+    "Отдать часть собственной коллекции",
+    "Give away part of my collection"
+   ],
+   [
+    "Разработать программу на несколько лет",
+    "Design a plan for the years ahead"
+   ]
+  ],
+  "axes": [
+   36,
+   18,
+   7
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
+ },
+ {
+  "id": 81,
+  "q": [
+   "Друг просит скрыть имя автора спорной петиции. Чему отдашь приоритет?",
+   "A friend wants a controversial petition’s author kept secret. What comes first?"
+  ],
+  "options": [
+   [
+    "Верности другу, который просит защиты",
+    "Loyalty to the friend seeking protection"
+   ],
+   [
+    "Своему правилу об открытом авторстве",
+    "My principle of open authorship"
+   ],
+   [
+    "Исключению, если огласка повредит делу",
+    "An exception if disclosure would hurt the cause"
+   ]
+  ],
+  "axes": [
+   25,
+   16,
+   21
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
+ },
+ {
+  "id": 82,
+  "q": [
+   "Ты распределяешь последнюю награду фонда. Что важнее поддержать?",
+   "You award a foundation’s last grant. What should it support?"
+  ],
+  "options": [
+   [
+    "Равный шанс для всех через жребий",
+    "Equal chances through a lottery"
+   ],
+   [
+    "Самую амбициозную заявку, включая мою",
+    "The boldest bid, possibly my own"
+   ],
+   [
+    "Того, кому без помощи придётся уйти",
+    "Someone who would have to quit without help"
+   ]
+  ],
+  "axes": [
+   15,
+   8,
+   20
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
+ },
+ {
+  "id": 83,
+  "q": [
+   "Зеркало показывает жизнь, в которой ты когда-то выбрал иначе. Что хочешь унести с собой?",
+   "A mirror shows a life shaped by a different past choice. What do you take away?"
+  ],
+  "options": [
+   [
+    "Замысел, который можно воплотить здесь",
+    "An idea to bring to life here"
+   ],
+   [
+    "Решимость сделать то, чего боюсь",
+    "Resolve to do what scares me"
+   ],
+   [
+    "Новый вопрос о том, как складывается судьба",
+    "A new question about how lives unfold"
+   ]
+  ],
+  "axes": [
+   4,
+   6,
+   33
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
+ },
+ {
+  "id": 84,
+  "q": [
+   "Когда ошибка допущена сообща, мне трудно взять на себя объяснение последствий.",
+   "When a group makes a mistake I hesitate to account for the consequences myself."
+  ],
+  "options": [],
+  "axes": [
+   -36
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 85,
+  "q": [
+   "На зиму не хватает топлива. Как поможешь общему дому?",
+   "The household lacks winter fuel. How will you help?"
+  ],
+  "options": [
+   [
+    "Утеплю комнату с самыми большими потерями",
+    "Insulate the room that loses most heat"
+   ],
+   [
+    "Откажусь от обогрева своей комнаты",
+    "Give up heating my own room"
+   ]
+  ],
+  "axes": [
+   17,
+   -18
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 86,
+  "q": [
+   "Мне кажется естественным дать больше времени на выступление тем, кто дольше участвует в деле.",
+   "It feels natural to give longer speaking time to longstanding members."
+  ],
+  "options": [],
+  "axes": [
+   -15
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 87,
+  "q": [
+   "Тебе предлагают передать ремесло следующему поколению. Какую роль выберешь?",
+   "How would you pass a craft to the next generation?"
+  ],
+  "options": [
+   [
+    "Возглавлю школу",
+    "Lead a school"
+   ],
+   [
+    "Создам образец высшего мастерства",
+    "Produce a masterwork"
+   ]
+  ],
+  "axes": [
+   11,
+   -34
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 88,
+  "q": [
+   "Даже если никто никогда не узнает о моём решении, я соблюду собственный запрет.",
+   "I will honour a personal prohibition even if no one ever learns of my decision."
+  ],
+  "options": [],
+  "axes": [
+   16
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 89,
+  "q": [
+   "Нужно объяснить детям, почему распалась семья. Что поможет подобрать слова?",
+   "You must explain a family breakup to children. What helps you choose words?"
+  ],
+  "options": [
+   [
+    "Представить, как они это услышат",
+    "Imagine how they will hear it"
+   ],
+   [
+    "Разобраться, что к чему привело",
+    "Trace what led to what"
+   ]
+  ],
+  "axes": [
+   14,
+   -1
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 90,
+  "q": [
+   "Когда человек отказывается от предложенной помощи, я быстро переключаюсь на свои заботы.",
+   "When someone declines help I readily turn back to my own concerns."
+  ],
+  "options": [],
+  "axes": [
+   -20
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 91,
+  "q": [
+   "Имя руководителя спасательной операции останется в истории. Что в этой роли для тебя важнее?",
+   "A rescue leader will be remembered for generations. What matters more in that role?"
+  ],
+  "options": [
+   [
+    "Личная ответственность за каждого участника",
+    "Personal responsibility for every participant"
+   ],
+   [
+    "Возможность оставить после себя имя",
+    "A chance to be remembered by name"
+   ]
+  ],
+  "axes": [
+   36,
+   -13
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 92,
+  "q": [
+   "Если договор стал невыгодным обеим сторонам, мне всё же трудно отступить от его буквы.",
+   "Even when both sides lose out I struggle to depart from the letter of a contract."
+  ],
+  "options": [],
+  "axes": [
+   -21
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 93,
+  "q": [
+   "Давний недруг просит принять его в круг друзей, которым он навредил. Что перевесит?",
+   "An old adversary wants to join the friends they hurt. What matters more?"
+  ],
+  "options": [
+   [
+    "Готовность дать ему второй шанс",
+    "Giving them another chance"
+   ],
+   [
+    "Солидарность с теми, кто был рядом",
+    "Solidarity with longstanding friends"
+   ]
+  ],
+  "axes": [
+   35,
+   -25
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 94,
+  "q": [
+   "Мне важно посадить дерево, даже если я не увижу его взрослым.",
+   "I value planting a tree even if I won’t see it mature."
+  ],
+  "options": [],
+  "axes": [
+   7
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 95,
+  "q": [
+   "На праздник нельзя ничего покупать. Какой подарок сделаешь?",
+   "You can’t buy anything for a celebration. What gift will you make?"
+  ],
+  "options": [
+   [
+    "На ходу превращу обычную вещь в полезную",
+    "Improvise a useful gift from an everyday object"
+   ],
+   [
+    "Придумаю новый семейный обряд",
+    "Invent a family ritual"
+   ]
+  ],
+  "axes": [
+   3,
+   -4
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 96,
+  "q": [
+   "Я могу годами поддерживать начинание, у которого нет видимой практической отдачи.",
+   "I can support an endeavour for years without tangible returns."
+  ],
+  "options": [],
+  "axes": [
+   -17
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 97,
+  "q": [
+   "Близкий человек теряет память. Что сохранить для него в письме?",
+   "Someone close is losing their memory. What will you preserve in a letter?"
+  ],
+  "options": [
+   [
+    "Точные детали нашего первого дня вместе",
+    "Precise details of our first day together"
+   ],
+   [
+    "Чувства, о которых я редко говорил",
+    "Feelings I rarely expressed"
+   ]
+  ],
+  "axes": [
+   5,
+   -22
+  ],
+  "weights": [
+   0.88,
+   0.88
+  ],
+  "kind": "pair",
+  "version": "2.0"
+ },
+ {
+  "id": 98,
+  "q": [
+   "Если исполнение давнего желания не приносит радости, я легко выбираю новую цель.",
+   "If a long-held wish brings no joy once fulfilled I readily choose a new goal."
+  ],
+  "options": [],
+  "axes": [
+   30
+  ],
+  "weights": [
+   1
+  ],
+  "kind": "agreement",
+  "version": "2.0"
+ },
+ {
+  "id": 99,
+  "q": [
+   "После окончания школы из твоей истории исчезнет одна глава. Какую важнее всего сберечь?",
+   "One chapter of your school story will vanish after graduation. Which matters most to keep?"
+  ],
+  "options": [
+   [
+    "Первое решение, принятое без подсказки",
+    "My first unaided decision"
+   ],
+   [
+    "Момент, когда я почувствовал себя своим",
+    "The moment I knew I belonged"
+   ],
+   [
+    "День, когда мне впервые доверили важное дело",
+    "The day I was first entrusted with a duty"
+   ]
+  ],
+  "axes": [
+   10,
+   26,
+   36
+  ],
+  "weights": [
+   0.72,
+   0.72,
+   0.72
+  ],
+  "kind": "rank",
+  "version": "2.0"
  }
 ]

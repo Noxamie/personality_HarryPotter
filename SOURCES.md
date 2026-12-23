@@ -1,8 +1,24 @@
-# Литературная основа
+# Литературные ориентиры
 
-Дж. К. Роулинг. Семь романов о Гарри Поттере, Bloomsbury, 1997–2007. [Издательство](https://www.bloomsbury.com/uk/harry-potter/) · [Книги](https://www.harrypotter.com/discover/books) · [Экранизации](https://www.harrypotter.com/discover/films).
+Дж. К. Роулинг, цикл о Гарри Поттере, Bloomsbury. [Каталог издательства](https://www.bloomsbury.com/uk/harry-potter/) · [Официальная книжная серия](https://www.harrypotter.com/discover/books).
 
-Для ориентира использованы открытые материалы официальной энциклопедии. Ссылки ниже ведут к карточкам героев, не к подтверждению числовых оценок. Полная постраничная сверка романов, интервью и восьми фильмов не проводилась. Сцены пересказаны по смыслу. Возможны спойлеры.
+Том | Роман | Год | Тема
+---|---|---|---
+1 | Философский камень | 1997 | Первое распределение и выбор друзей
+2 | Тайная комната | 1998 | Происхождение, страх и предубеждение
+3 | Узник Азкабана | 1999 | Ошибочное обвинение, милосердие и доверие
+4 | Кубок огня | 2000 | Соперничество и правила честной игры
+5 | Орден Феникса | 2003 | Школьное сопротивление и память о родителях
+6 | Принц-полукровка | 2005 | Цена обещаний и соблазн бессмертия
+7 | Дары Смерти | 2007 | Лояльность, отказ от власти и последствия старых решений
+
+## Комментарии автора и экранная версия
+
+[Sorting Hat](https://www.harrypotter.com/writing-by-jk-rowling/the-sorting-hat) и [Hatstall](https://www.harrypotter.com/writing-by-jk-rowling/hatstall) дают литературный контекст. В авторском тексте Hatstall длится более пяти минут. В приложении это название близкого результата, без ожидания и попытки воспроизвести частоту из книг. [Драко](https://www.harrypotter.com/writing-by-jk-rowling/draco-malfoy) и [Люпин](https://www.harrypotter.com/writing-by-jk-rowling/remus-lupin) дают контекст семейных отношений и социальной изоляции.
+
+[Киноцикл](https://www.harrypotter.com/discover/films) · [Warner Bros. UK, фильм 5](https://www.warnerbros.co.uk/movies/harry-potter-and-order-phoenix) · [Фильм 8](https://www.warnerbros.co.uk/movies/harry-potter-and-deathly-hallows-part-2) · [Выборочные различия](CANON_DIFFERENCES.md).
+
+Официальные страницы и доступные комментарии использованы для сверки. Полный текст всех семи романов и покадровая проверка всех фильмов не были доступны. Эпизоды в пересказе. Числа, интерпретации и шкалы — редакторские гипотезы. Внешние ссылки могут раскрыть сюжет.
 
 ## Harry Potter Encyclopedia
 
@@ -15,7 +31,7 @@
 - [Джинни Уизли](https://www.harrypotter.com/fact-file/characters-and-pets/ginny-weasley)
 - [Седрик Диггори](https://www.harrypotter.com/fact-file/characters-and-pets/cedric-diggory)
 - [Чжоу Чанг](https://www.harrypotter.com/fact-file/characters-and-pets/cho-chang)
-- Нимфадора Тонкс — «Орден Феникса», первое появление в составе передового отряда. Отдельная карточка не подтверждена.
+- [Нимфадора Тонкс](https://www.harrypotter.com/fact-file/characters-and-pets/nymphadora-tonks-fact-file)
 - [Фред Уизли](https://www.harrypotter.com/fact-file/characters-and-pets/fred-weasley)
 - [Джордж Уизли](https://www.harrypotter.com/fact-file/characters-and-pets/george-weasley)
 - [Перси Уизли](https://www.harrypotter.com/fact-file/characters-and-pets/percy-weasley)
@@ -44,3 +60,7 @@
 - [Гораций Слизнорт](https://www.harrypotter.com/fact-file/characters-and-pets/horace-slughorn)
 - [Сивилла Трелони](https://www.harrypotter.com/fact-file/characters-and-pets/sybill-trelawney)
 - [Питер Петтигрю](https://www.harrypotter.com/fact-file/characters-and-pets/peter-pettigrew)
+- [Геллерт Грин-де-Вальд](https://www.harrypotter.com/fact-file/characters-and-pets/gellert-grindelwald)
+- [Джеймс Поттер](https://www.harrypotter.com/fact-file/characters-and-pets/james-potter)
+- [Лили Поттер](https://www.harrypotter.com/fact-file/characters-and-pets/lily-potter)
+- [Барти Крауч-младший](https://www.harrypotter.com/fact-file/characters-and-pets/barty-crouch-jr)

@@ -1,0 +1,6 @@
+[
+{"id":2,"version":"2.0","name":["Гриффиндор","Gryffindor"],"symbol":"♌","values":["Смелость и готовность вступиться","Courage and speaking up"],"keys":[6,16,32,11,29,18,3],"weights":[5,4,3,2,2,2,2]},
+{"id":1,"version":"2.0","name":["Слизерин","Slytherin"],"symbol":"♧","values":["Находчивость и умение добиваться своего","Resourcefulness and determination"],"keys":[8,2,3,10,7,25,34],"weights":[4,4,3,3,2,2,2]},
+{"id":3,"version":"2.0","name":["Когтевран","Ravenclaw"],"symbol":"✧","values":["Любознательность и свобода мысли","Curiosity and independent thought"],"keys":[33,4,10,1,34,30,5],"weights":[5,4,3,2,2,2,2]},
+{"id":4,"version":"2.0","name":["Пуффендуй","Hufflepuff"],"symbol":"❧","values":["Справедливость и верность обязательствам","Fairness and commitment"],"keys":[15,25,36,14,20,34,35],"weights":[4,4,4,2,2,2,2]}
+]

@@ -4,19 +4,24 @@ import traits from "./traits.json";
 export { questions, cast, traits };
 export const rated = cast.filter((c) => c.confidence),
   modes = [24, 60, 100],
-  groups = [0, 7, 13, 21, 28, 32];
+  groups = [0, 7, 13, 21, 28, 36];
 export type Vector = (number | null)[];
 export type Answers = Record<number, number[]>;
-export type Version = "1.0";
-export const list = (n: number, version: Version = "1.0") =>
-  questions.filter(
-    (q) => q.id % 20 < (n === 24 ? (q.id >= 80 ? 4 : 5) : n / 5),
+export type Version = "2.0";
+export const list = (n: number, version: Version = "2.0") =>
+  questions.filter((q) =>
+    n === 20
+      ? [
+          0, 1, 2, 3, 4, 20, 21, 22, 24, 40, 41, 42, 43, 44, 61, 63, 80, 81, 82,
+          83,
+        ].includes(q.id)
+      : q.id % 20 < (n === 24 ? (q.id >= 80 ? 4 : 5) : n / 5),
   );
 export function compute(
   n: number,
   a: Answers,
   omit = -1,
-  version: Version = "1.0",
+  version: Version = "2.0",
 ) {
   const bins = traits.map(() => [] as number[]),
     max = traits.map(() => 0),
@@ -57,9 +62,13 @@ export const mean = (b: number[]) => b.reduce((x, y) => x + y, 0) / b.length;
 export type Profile = ReturnType<typeof compute>;
 type Input = Pick<Profile, "v" | "w"> &
   Partial<Pick<Profile, "version" | "sources">>;
-export function rank({ v, w, version, sources }: Input, power = 3) {
+export function rank(
+  { v, w, version, sources }: Input,
+  power = 3,
+  profiles = rated,
+) {
   const observed = v.filter((x) => x !== null).length;
-  const rows = rated.map((c) => {
+  const rows = profiles.map((c) => {
     let total = 0,
       sum = 0,
       dot = 0,
@@ -97,7 +106,7 @@ export function rank({ v, w, version, sources }: Input, power = 3) {
     const score = total
       ? 100 - (power === 3 ? 0.6 * dist + 0.4 * angle : dist)
       : 0;
-    const limited = known < 32;
+    const limited = known < traits.length;
     const eligible =
       !limited ||
       (overlap >= 5 &&
@@ -105,8 +114,7 @@ export function rank({ v, w, version, sources }: Input, power = 3) {
         (!sources || support.size >= 3));
     const reliability =
       limited && overlap
-        ? overlap /
-          (overlap + 10 * (1 - overlap / observed) * (1.25 - quality / overlap))
+        ? overlap / (overlap + (observed - overlap) * (2 - quality / overlap))
         : 1;
     return { ...c, score, limited, eligible, known, overlap, reliability };
   });
@@ -121,7 +129,7 @@ export function rank({ v, w, version, sources }: Input, power = 3) {
     (a, b) => Number(b.eligible) - Number(a.eligible) || b.score - a.score,
   );
 }
-export function steady(n: number, a: Answers, version: Version = "1.0") {
+export function steady(n: number, a: Answers, version: Version = "2.0") {
   const id = rank(compute(n, a, -1, version))[0].id,
     keys = Object.keys(a);
   return keys.length > 1
@@ -165,12 +173,12 @@ const keys = [
   [17, 30, 31],
   [1, 5, 23],
   [4, 7, 32],
-  [25, 26, 31],
+  [25, 26, 36],
   [3, 6, 10],
   [17, 19, 21],
-  [3, 4, 5],
+  [3, 4, 33],
   [8, 9, 11],
-  [1, 15, 10],
+  [1, 33, 10],
 ];
 export function arche(v: Vector) {
   return keys

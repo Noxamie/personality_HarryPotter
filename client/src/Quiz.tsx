@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { list, type Answers } from "./model";
 import { useLang, labels, acts } from "./shared";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -6,25 +5,32 @@ export type Run = {
   n: number;
   pos: number;
   a: Answers;
-  version?: "1.0";
+  version?: "2.0";
   seed: number;
+  draft?: number[];
 };
 export function Quiz({
   run,
   update,
+  saveDraft,
 }: {
   run: Run;
+  saveDraft: (r: Run) => void;
   update: (r: Run, chapter: boolean) => void;
 }) {
   const { n, pos, a, seed } = run,
     { l, t, go } = useLang(),
-    qs = list(n, run.version ?? "1.0"),
+    qs = list(n, run.version ?? "2.0"),
     q = qs[pos],
     act = Math.floor(q.id / 20),
     multi = q.options.length === 3,
+    extreme = q.kind === "extremes",
     pair = q.options.length === 2,
     reverse = (seed * (q.id + 1) * 137) % 101 < 50;
-  const [pick, set] = useState<number[]>(a[q.id] || []);
+  const pick =
+    run.draft ??
+    (extreme && a[q.id] ? [a[q.id][0], a[q.id][2]] : a[q.id] || []);
+  const set = (draft: number[]) => saveDraft({ ...run, draft });
   const opts = multi
     ? q.options.map((x) => x[l])
     : pair
@@ -36,26 +42,32 @@ export function Quiz({
           q.options[1][l],
         ]
       : labels(l);
-  const ready = pick.length === (multi ? 3 : 1);
+  const ready = pick.length === (extreme ? 2 : multi ? 3 : 1);
+  const answer =
+    extreme && ready ? [pick[0], 3 - pick[0] - pick[1], pick[1]] : pick;
   function move(d: number, skip = false) {
     const ans = { ...a };
-    if (skip) delete ans[q.id];
-    else if (ready) ans[q.id] = pick;
+    if (skip || (!ready && run.draft)) delete ans[q.id];
+    else if (ready) ans[q.id] = answer;
     if (pos + d === n && Object.keys(ans).length < 5) {
       go("few");
       update({ ...run, a: ans }, false);
       return;
     }
     update(
-      { ...run, a: ans, pos: pos + d },
-      d > 0 && pos + d < n && Math.floor(qs[pos + d].id / 20) !== act,
+      { ...run, draft: undefined, a: ans, pos: pos + d },
+      n !== 20 &&
+        d > 0 &&
+        pos + d < n &&
+        Math.floor(qs[pos + d].id / 20) !== act,
     );
   }
   return (
-    <section className="quiz narrow">
+    <section className="quiz narrow" data-act={act}>
       <div className="line">
         <small>
-          ACT {acts[act]} · v{run.version ?? "1.0"}
+          {n === 20 ? "SORTING CEREMONY" : "ACT " + acts[act]} · v
+          {run.version ?? "2.0"}
         </small>
         <small>
           {pos + 1} / {n}
@@ -63,13 +75,27 @@ export function Quiz({
       </div>
       <progress max={n} value={pos + 1} />
       <div className="fade">
-        <h2>{q.q[l]}</h2>
+        <h2
+          aria-live="polite"
+          tabIndex={-1}
+          ref={(el) => {
+            if (el && document.activeElement === document.body)
+              el.focus({ preventScroll: true });
+          }}
+        >
+          {q.q[l]}
+        </h2>
         {multi && (
           <p>
-            {t(
-              "Выбери все три по порядку, начиная с главного. Повторное нажатие снимает выбор.",
-              "Choose all three in order of importance. Tap again to remove.",
-            )}
+            {extreme
+              ? t(
+                  "Сначала выбери самое характерное для тебя, затем наименее характерное. Повторный клик снимает выбор.",
+                  "Pick most like you, then least like you. Tap again to undo.",
+                )
+              : t(
+                  "Выбери все три по порядку, начиная с главного. Повторное нажатие снимает выбор.",
+                  "Choose all three in order of importance. Tap again to remove.",
+                )}
           </p>
         )}
         {opts.map((_, j) => {
@@ -86,7 +112,9 @@ export function Quiz({
                   multi
                     ? chosen
                       ? pick.filter((x) => x !== i)
-                      : [...pick, i]
+                      : extreme && ready
+                        ? [i]
+                        : [...pick, i]
                     : [value],
                 )
               }
@@ -94,7 +122,15 @@ export function Quiz({
               <span>
                 {multi ? (
                   chosen ? (
-                    pick.indexOf(i) + 1
+                    extreme ? (
+                      pick.indexOf(i) === 0 ? (
+                        "+"
+                      ) : (
+                        "−"
+                      )
+                    ) : (
+                      pick.indexOf(i) + 1
+                    )
                   ) : (
                     "◇"
                   )

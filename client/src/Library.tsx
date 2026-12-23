@@ -1,14 +1,84 @@
+import { Radar } from "./Radar";
+import { houses } from "./sorting";
+import images from "./images.json";
+import type { Run } from "./Quiz";
+import { compute, rank, arche, archetypes, matches } from "./model";
 import { useState } from "react";
 import { books, useLang, Pic, Filter } from "./shared";
 import { cast, rated, traits } from "./model";
-export default function Library({ page }: { page: string }) {
+export default function Library({
+  page,
+  run,
+}: {
+  page: string;
+  run: Run | null;
+}) {
   const { t, l, go, canon } = useLang(),
     [book, set] = useState(0),
     [id, choose] = useState(-1),
+    [house, H] = useState(-1),
+    [group, G] = useState(-1),
+    [epoch, E] = useState(-1),
+    [ar, A] = useState(-1),
+    [other, O] = useState(-1),
+    [sort, S] = useState(-1),
     c = cast[id];
+  const me = run ? compute(run.n, run.a) : null,
+    ranking = me ? rank(me) : [];
+  const score = (n: number) =>
+    ranking.find((x) => x.id === n && x.eligible)?.score;
+  const epochs = [
+    t("До первой войны", "Before the first war"),
+    t("Время первой войны", "First war era"),
+    t("Школьные годы Гарри", "Harry’s school years"),
+  ];
+  const groups = [
+    t("Преподаватели", "Teachers"),
+    t("Министерство или Орден", "Ministry or Order"),
+    t("Чемпионы", "Champions"),
+    t("Игроки в квиддич", "Quidditch players"),
+    t("Другие", "Others"),
+  ];
+  const houseName = (i: number) =>
+    houses.find((h) => h.id === i)?.name[l] ||
+    t("Не установлен / другая школа", "Unknown / other school");
+  const filter = (
+    label: string,
+    labels: string[],
+    v: number,
+    set: (n: number) => void,
+  ) => (
+    <select value={v} aria-label={label} onChange={(e) => set(+e.target.value)}>
+      <option value="-1">{label}</option>
+      {labels.map((s, i) => (
+        <option key={i} value={i}>
+          {s}
+        </option>
+      ))}
+    </select>
+  );
+  const selected =
+    other >= 0 ? cast[other] : me ? null : cast[id === 0 ? 1 : 0];
+  const dest = selected?.v || me?.v,
+    who = selected?.name[l] || t("Ты", "You");
+  const shown = cast
+    .filter(
+      (x) =>
+        (!book || x.book === book) &&
+        (house < 0 || x.house === house) &&
+        (group < 0 || x.group === group) &&
+        (epoch < 0 || x.epoch === epoch) &&
+        (ar < 0 || arche(x.v)[0].name[l] === archetypes[ar].split("|")[l]),
+    )
+    .sort((x, y) =>
+      sort < 0
+        ? x.id - y.id
+        : ((score(y.id) ?? -1) - (score(x.id) ?? -1)) * (sort === 0 ? 1 : -1),
+    );
+
   if (page === "catalog")
     return (
-      <section className="wrap fade">
+      <section className="wrap fade library">
         {c ? (
           <>
             <button onClick={() => choose(-1)}>
@@ -19,7 +89,28 @@ export default function Library({ page }: { page: string }) {
               <article>
                 <small>{books[c.book - 1][l]}</small>
                 <h2>{c.name[l]}</h2>
+                <small>
+                  {houseName(c.house)} · {epochs[c.epoch]} · {groups[c.group]}
+                </small>
                 <p>{c.intro[l]}</p>
+                <p>{c.bio[l]}</p>
+                <p>
+                  {arche(c.v)[0].name[l]} ·{" "}
+                  {c.v
+                    .map((x, i) => ({ x: x ?? 0, i }))
+                    .sort((a, b) => b.x - a.x)
+                    .slice(0, 3)
+                    .map((x) => traits[x.i][l])
+                    .join(" · ")}
+                </p>
+                <a target="_blank" rel="noreferrer" href={images[c.id].source}>
+                  {t(
+                    "Официальная галерея · возможны спойлеры",
+                    "Official file · possible spoilers",
+                  )}{" "}
+                  ↗
+                </a>
+                <br />
                 {canon && <p>{c.canon[l]}</p>}
                 <small>
                   {t(
@@ -36,6 +127,51 @@ export default function Library({ page }: { page: string }) {
                 </small>
               </article>
             </div>
+            <h3>{t("Сравнить с", "Compare with")}</h3>
+            <select
+              aria-label={t("Второй профиль", "Other profile")}
+              value={selected?.id ?? -1}
+              onChange={(e) => O(+e.target.value)}
+            >
+              {me && (
+                <option value="-1">{t("Мой профиль", "My profile")}</option>
+              )}
+              {cast
+                .filter((x) => x.id !== c.id)
+                .map((x) => (
+                  <option key={x.id} value={x.id}>
+                    {x.name[l]}
+                  </option>
+                ))}
+            </select>
+            {dest && (
+              <>
+                <div className="comparePics">
+                  <Pic c={c} />
+                  {selected && <Pic c={selected} />}
+                </div>
+                <Radar
+                  vectors={[c.v, dest].map((v) =>
+                    v.map((x, i) =>
+                      c.v[i] === null || dest[i] === null ? null : x,
+                    ),
+                  )}
+                  names={[c.name[l], who]}
+                />
+                {matches(c.v, dest)
+                  .slice(-2)
+                  .reverse()
+                  .map(({ i }) => (
+                    <p key={i}>
+                      <b>{traits[i][l]}</b> · {c.name[l]} {c.v[i]} / {who}{" "}
+                      {Math.round(dest[i]!)}.{" "}
+                      {t("Выше в профиле", "Higher for")} ·{" "}
+                      {c.v[i]! > dest[i]! ? c.name[l] : who}
+                    </p>
+                  ))}
+                {selected && <p>{selected.intro[l]}</p>}
+              </>
+            )}
             {c.confidence > 0 && (
               <div className="grid">
                 {traits.map((x, i) => (
@@ -66,31 +202,67 @@ export default function Library({ page }: { page: string }) {
             <p>
               {rated.length}{" "}
               {t(
-                "в рейтинге. Восемь профилей основаны на ограниченных сведениях. Все портреты — художественные интерпретации. Книга обозначает основную эпоху профиля.",
-                "ranked. Eight profiles have limited evidence. All portraits are artistic interpretations. The book indicates the main period of each portrait.",
+                "в рейтинге. Восемь профилей основаны на ограниченных сведениях. Все портреты — художественные интерпретации. Книга указывает на опорный эпизод.",
+                "ranked. Eight profiles have limited evidence. All portraits are artistic interpretations. The book identifies a reference episode.",
               )}
             </p>
-            <Filter book={book} set={set} />
+            <div className="filters">
+              <Filter book={book} set={set} />
+              {filter(
+                t("Факультет", "House"),
+                [0, 1, 2, 3, 4].map(houseName),
+                house,
+                H,
+              )}
+              {filter(t("Эпоха", "Era"), epochs, epoch, E)}
+              {filter(t("Группа", "Group"), groups, group, G)}
+              {filter(
+                t("Архетип", "Archetype"),
+                archetypes.map((x) => x.split("|")[l]),
+                ar,
+                A,
+              )}
+              {me &&
+                filter(
+                  t("Сходство", "Similarity"),
+                  [
+                    t("Сначала близкие", "Closest first"),
+                    t("Сначала далёкие", "Most distant first"),
+                  ],
+                  sort,
+                  S,
+                )}
+            </div>
+            {!shown.length && (
+              <p>
+                {t(
+                  "Нет совпадений. Смени фильтры.",
+                  "No results. Try different filters.",
+                )}
+              </p>
+            )}
             <div className="grid">
-              {cast
-                .filter((x) => !book || x.book === book)
-                .map((x) => (
-                  <button
-                    key={x.id}
-                    onClick={() => {
-                      choose(x.id);
-                      scrollTo(0, 0);
-                    }}
-                  >
-                    <Pic c={x} />
-                    <h3>{x.name[l]}</h3>
-                    <small>
-                      {x.confidence
-                        ? books[x.book - 1][l]
-                        : t("Вне рейтинга", "Unranked")}
-                    </small>
-                  </button>
-                ))}
+              {shown.map((x) => (
+                <button
+                  key={x.id}
+                  onClick={() => {
+                    choose(x.id);
+                    O(-1);
+                    scrollTo(0, 0);
+                  }}
+                >
+                  <Pic c={x} />
+                  <h3>{x.name[l]}</h3>
+                  {score(x.id) !== undefined && (
+                    <b>{score(x.id)!.toFixed(1)}%</b>
+                  )}
+                  <small>
+                    {x.confidence
+                      ? books[x.book - 1][l]
+                      : t("Вне рейтинга", "Unranked")}
+                  </small>
+                </button>
+              ))}
             </div>
           </>
         )}
@@ -170,8 +342,14 @@ export default function Library({ page }: { page: string }) {
           <h2>{t("Методология", "Method")}</h2>
           <p>
             {t(
-              "Мы сопоставляем твои решения с литературными интерпретациями по 32 шкалам. Ответ даёт сведения об одной, двух или трёх чертах. Пропуски не считаются нейтральным ответом. Чем меньше наблюдений, тем осторожнее вывод.",
-              "We compare your decisions to literary readings on 32 dimensions. Each choice informs one to three axes. Skips are excluded. Fewer observations warrant more caution.",
+              "Шляпа сравнивает семь приоритетов каждого факультета с твоими ответами независимо от героя. При разрыве до трёх пунктов можно выбрать один из двух близких факультетов.",
+              "The Hat weighs seven priorities per house independently of your character. Within three points, you can choose between the two leading houses.",
+            )}
+          </p>
+          <p>
+            {t(
+              "Мы сопоставляем твои решения с литературными интерпретациями по 36 шкалам. Ответ даёт сведения об одной, двух или трёх чертах. Пропуски не считаются нейтральным ответом. Чем меньше наблюдений, тем осторожнее вывод.",
+              "We compare your decisions to literary readings on 36 dimensions. Each choice informs one to three axes. Skips are excluded. Fewer observations warrant more caution.",
             )}
           </p>
           <p>
