@@ -43,11 +43,15 @@ function Count({ value }: { value: number }) {
 export default function Report({
   run,
   reset,
+  ceremonyHat,
+  showCeremony,
 }: {
   run: Run;
   reset: () => void;
+  ceremonyHat?: ReturnType<typeof sortHouse>;
+  showCeremony: () => void;
 }) {
-  const { t, l, canon, go, pref } = useLang(),
+  const { t, l, canon, go, pref, applyTheme } = useLang(),
     { a, n, version = "2.0" } = run,
     p = useMemo(() => compute(n, a, -1, version), [run]),
     v = p.v,
@@ -67,7 +71,52 @@ export default function Report({
           <h2>Sorting Ceremony</h2>
           {hat.ready && <h3>{hat.final.name[l]}</h3>}
         </div>
-        <Sorting hat={hat} profile={p} />
+        <Sorting hat={hat} profile={p}>
+          <div className="continue noPrint">
+            <h3>
+              {t(
+                "Твоё путешествие только начинается",
+                "Your journey is just beginning",
+              )}
+            </h3>
+            <p>
+              {hat.ready &&
+                t(
+                  "Ты уже знаешь свой факультет. Теперь ",
+                  "You know your house. Now ",
+                )}
+              {hat.ready ? t("узнай", "discover") : t("Узнай", "Discover")}
+              {t(
+                ", кто из 42 персонажей магического мира отражает твою личность.",
+                " which of the 42 characters in the wizarding world reflects your personality.",
+              )}
+            </p>
+            <button className="primary gold" onClick={() => go("modes")}>
+              {t("Узнать своего персонажа", "Discover your character")} →
+            </button>
+            <div className="actions">
+              {hat.ready && (
+                <>
+                  <button onClick={() => applyTheme(hat.final.id)}>
+                    {t("Применить тему факультета", "Apply house theme")}
+                  </button>
+                  <button
+                    onClick={() =>
+                      document
+                        .querySelector(".export")
+                        ?.scrollIntoView({ block: "center" })
+                    }
+                  >
+                    {t("Сохранить результат", "Save result")}
+                  </button>
+                </>
+              )}
+              <button onClick={() => go("home")}>
+                {t("Вернуться на главную", "Return home")}
+              </button>
+            </div>
+          </div>
+        </Sorting>
         <p>
           {t(
             "Авторская интерпретация без клинической валидации.",
@@ -248,7 +297,7 @@ export default function Report({
       }
     >
       <div className="cover">
-        <small>HOGWARTS · THE MIRROR WITHIN · 2.0</small>
+        <small>HOGWARTS · THE MIRROR WITHIN · 2.0.1</small>
         <h2>{c.name[l]}</h2>
         <Pic c={c} lazy={false} />
         <h3>
@@ -283,6 +332,22 @@ export default function Report({
             <a href="#hat">
               {hat.final.name[l]} · {hat.final.score.toFixed(1)}%
             </a>
+          )}
+          {ceremonyHat?.ready && (
+            <div className="prior noPrint">
+              <button onClick={showCeremony}>
+                {t("Отдельная церемония", "Separate ceremony")} ·{" "}
+                {ceremonyHat.final.name[l]} ↗
+              </button>
+              {hat.ready && hat.final.id !== ceremonyHat.final.id && (
+                <p>
+                  {t(
+                    "Факультет изменился. Для этого результата Шляпа заново сравнила черты по ответам основного теста. При близких оценках твой выбор учитывается отдельно в каждом прохождении.",
+                    "Your house changed. The Hat compared your traits again using the main study answers. When scores are close, your choice applies only to that particular session.",
+                  )}
+                </p>
+              )}
+            </div>
           )}
           <p>
             {standout

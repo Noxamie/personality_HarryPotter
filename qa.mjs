@@ -100,7 +100,7 @@ try {
       if (i === 2) {
         await p.reload();
         await p.waitForSelector(".option");
-        assert((await loc(".quiz small").last().innerText()).startsWith("3 "));
+        assert((await loc(".quiz small").last().innerText()).startsWith("2 "));
       }
       if (i === 3) {
         await click(".foot button");
@@ -152,7 +152,7 @@ try {
       if (cin) await shot("charts", 950);
       await loc("#details .noPrint select").first().selectOption({ index: 3 });
     } else await shot("mobile-hat");
-    await click(".hat .gold");
+    await click(n === 20 ? ".continue .actions button" : ".hat .gold");
     if (await loc(".hat fieldset").count()) {
       await loc(".hat fieldset button").nth(1).click();
       await check("hat choice");
@@ -203,7 +203,9 @@ try {
       errors,
     );
     await click(
-      ".report > .noPrint:last-child button, #details > .noPrint:last-child button, .report > button:last-child",
+      n === 20
+        ? ".continue .primary"
+        : ".report > .noPrint:last-child button, #details > .noPrint:last-child button, .report > button:last-child",
     );
     await p.waitForSelector("#modes");
     p.once("dialog", (d) => d.accept());

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLang, Pic, base, play, acts } from "./shared";
-import { compute, rank, list, traits, type Profile } from "./model";
-import type { Run } from "./Quiz";
+import { compute, rank, traits, type Profile } from "./model";
+import { queue, type Run } from "./session";
 import { sortHouse, type Hat } from "./sorting";
 import images from "./images.json";
 export function Room({ id }: { id: number }) {
@@ -52,7 +52,7 @@ export function Scene({
   const intro = page === "intro",
     chapter = page === "chapter",
     sorting = page === "sorting";
-  const act = chapter ? Math.floor(list(run!.n)[run!.pos].id / 20) : 0;
+  const act = chapter ? Math.floor(queue(run!)[run!.pos].id / 20) : 0;
   const p = run && compute(run.n, run.a),
     h = p && sortHouse(p),
     c = p && !sorting && page === "reveal" ? rank(p)[0] : null;
@@ -192,8 +192,10 @@ export function Scene({
 export function Sorting({
   hat: h,
   profile: p,
+  children,
 }: {
   hat: Hat;
+  children?: React.ReactNode;
   profile: Profile;
 }) {
   const { t, l, applyTheme, prefer, pref } = useLang();
@@ -205,6 +207,7 @@ export function Sorting({
           "Для каждого факультета нужны хотя бы три известные черты. Попробуй ещё раз без пропусков.",
           "Each house needs three observed traits. Try again without skipping.",
         )}
+        {children}
       </article>
     );
   const top = h.first,
@@ -243,6 +246,7 @@ export function Sorting({
           "Scores are independent. Confidence reflects the gap and response coverage.",
         )}
       </p>
+      {children}
       {h.close && (
         <fieldset>
           <legend>
@@ -270,9 +274,11 @@ export function Sorting({
           </p>
         </fieldset>
       )}
-      <button className="gold noPrint" onClick={() => applyTheme(h.final.id)}>
-        {t("Применить тему", "Apply theme")} · {h.final.name[l]}
-      </button>
+      {!children && (
+        <button className="gold noPrint" onClick={() => applyTheme(h.final.id)}>
+          {t("Применить тему", "Apply theme")} · {h.final.name[l]}
+        </button>
+      )}
       {h.order.map((x) => {
         const high = x.factors.filter((f) => f.x! > 50).slice(0, 2),
           low = x.factors.filter((f) => f.x! < 50).at(-1);

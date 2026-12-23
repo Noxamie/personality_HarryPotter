@@ -1,14 +1,7 @@
-import { list, type Answers } from "./model";
+import { queue, type Run } from "./session";
+export type { Run } from "./session";
 import { useLang, labels, acts } from "./shared";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-export type Run = {
-  n: number;
-  pos: number;
-  a: Answers;
-  version?: "2.0";
-  seed: number;
-  draft?: number[];
-};
 export function Quiz({
   run,
   update,
@@ -20,7 +13,8 @@ export function Quiz({
 }) {
   const { n, pos, a, seed } = run,
     { l, t, go } = useLang(),
-    qs = list(n, run.version ?? "2.0"),
+    qs = queue(run),
+    count = Object.keys(a).length,
     q = qs[pos],
     act = Math.floor(q.id / 20),
     multi = q.options.length === 3,
@@ -49,31 +43,40 @@ export function Quiz({
     const ans = { ...a };
     if (skip || (!ready && run.draft)) delete ans[q.id];
     else if (ready) ans[q.id] = answer;
-    if (pos + d === n && Object.keys(ans).length < 5) {
+    if (pos + d === qs.length && Object.keys(ans).length < 5) {
       go("few");
       update({ ...run, a: ans }, false);
       return;
     }
     update(
-      { ...run, draft: undefined, a: ans, pos: pos + d },
+      {
+        ...run,
+        draft: undefined,
+        a: ans,
+        pos: pos + d === qs.length ? n : pos + d,
+      },
       n !== 20 &&
         d > 0 &&
-        pos + d < n &&
+        pos + d < qs.length &&
         Math.floor(qs[pos + d].id / 20) !== act,
     );
   }
   return (
-    <section className="quiz narrow" data-act={act}>
+    <section className="quiz narrow" data-act={act} data-id={q.id}>
       <div className="line">
         <small>
           {n === 20 ? "SORTING CEREMONY" : "ACT " + acts[act]} · v
           {run.version ?? "2.0"}
         </small>
         <small>
-          {pos + 1} / {n}
+          {count} / {n}
         </small>
       </div>
-      <progress max={n} value={pos + 1} />
+      <progress max={n} value={count} />
+      <div className="remaining">
+        {t("Отвечено", "Answered")} {count} · {t("Осталось", "Remaining")}{" "}
+        {n - count}
+      </div>
       <div className="fade">
         <h2
           aria-live="polite"
@@ -152,7 +155,7 @@ export function Quiz({
         </button>
         <button onClick={() => move(1, true)}>{t("Пропустить", "Skip")}</button>
         <button className="gold" disabled={!ready} onClick={() => move(1)}>
-          {pos === n - 1 ? t("Итог", "Finish") : t("Далее", "Next")}
+          {pos === qs.length - 1 ? t("Итог", "Finish") : t("Далее", "Next")}
           <ArrowRight />
         </button>
       </div>

@@ -8,10 +8,9 @@ import {
   SlidersHorizontal,
   Menu,
   X,
-  RotateCcw,
 } from "lucide-react";
 import { context, base, themes, play, acts, Pic } from "./shared";
-import { modes, cast, list } from "./model";
+import { cast, list } from "./model";
 import { Quiz, type Run } from "./Quiz";
 import Library from "./Library";
 import "@fontsource/cinzel/latin-500.css";
@@ -47,23 +46,28 @@ const particles = (
   </div>
 );
 function App() {
-  const [l, lang] = useState<number>(initial.l || 0),
+  const [l, lang] = useState<number>(
+      location.hash === "#en"
+        ? 1
+        : location.hash === "#ru"
+          ? 0
+          : initial.l || 0,
+    ),
     [theme, setTheme] = useState(initial.theme || 0),
     [canon, spoilers] = useState(!!initial.canon),
     [motion, animate] = useState(initial.motion ?? true),
     [audio, sound] = useState(false),
     [menu, panel] = useState(""),
     [run, save] = useState<Run | null>(initial.run || null),
-    [n, mode] = useState(60),
     [error, fail] = useState(false);
   const reduce =
     matchMedia("(prefers-reduced-motion: reduce)").matches || !motion;
   const [page, setPage] = useState<string>(
     shared && cast[+shared[1]] && +shared[2] <= 1000
       ? "shared"
-      : !initial.seen && !reduce
-        ? "intro"
-        : initial.page || "home",
+      : initial.run?.pos === initial.run?.n && initial.run
+        ? "result"
+        : "home",
   );
   const t = (r: string, e: string) => (l ? e : r);
   const go = (s: string) => {
@@ -165,46 +169,37 @@ function App() {
       </label>
     </>
   );
-  const start = () => {
-    if (
-      run &&
-      !confirm(
-        t("Заменить сохранённое прохождение?", "Replace your saved session?"),
-      )
-    )
-      return;
-    update(
-      {
-        n,
-        version: "1.0",
-        pos: 0,
-        a: {},
-        seed: Math.floor(Math.random() * 10000),
-      },
-      true,
-    );
-  };
-  const modesView = () =>
-    document
-      .getElementById("modes")
-      ?.scrollIntoView({ behavior: reduce ? "instant" : "smooth" });
   const opening = page === "intro",
     chapter = page === "chapter",
     reveal = page === "reveal";
   return (
     <context.Provider value={{ l, canon, go, t }}>
       <div
+        style={{ paddingBottom: 96 }}
         onClickCapture={(e) => {
           if ((e.target as Element).closest("button")) play(audio);
         }}
       >
+        <button
+          className="gold"
+          style={{
+            position: "fixed",
+            bottom: 12,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 9999,
+            width: "max-content",
+            maxWidth: "94vw",
+            boxShadow: "0 2px 18px black",
+          }}
+          onClick={() =>
+            location.replace(new URL(base + "../", location.origin).href)
+          }
+        >
+          {t("Вернуться в актуальный HOGWARTS", "Return to current HOGWARTS")}
+        </button>
         {error && (
-          <aside>
-            {t(
-              "Хранилище недоступно. Прогресс останется только до перезагрузки.",
-              "Storage unavailable. Progress lasts until reload.",
-            )}
-          </aside>
+          <aside>{t("Хранилище недоступно.", "Storage unavailable.")}</aside>
         )}
         {opening || chapter || reveal ? (
           <div key={page} className={"scene " + (chapter ? "chapter" : "")}>
@@ -338,149 +333,26 @@ function App() {
               </>
             )}
             {page === "home" ? (
-              <main className="fade">
-                <div
-                  className="hero"
-                  onPointerMove={(e) => {
-                    if (!reduce && e.pointerType === "mouse")
-                      e.currentTarget.style.setProperty(
-                        "--shift",
-                        (e.clientX / innerWidth - 0.5) * 8 + "px",
-                      );
-                  }}
-                >
-                  <div className="sky" />
-                  {particles}
-                  <div className="title">
-                    <h1>HOGWARTS</h1>
-                    <div className="subtitle">THE MIRROR WITHIN</div>
-                    <div className="rule">✦</div>
-                    <h2>
-                      {t(
-                        "Кто ты в мире Гарри Поттера?",
-                        "Who are you in Harry Potter’s world?",
-                      )}
-                    </h2>
-                    <p>
-                      {cast.length}{" "}
-                      {t(
-                        "героев · 7 книг · 3 режима",
-                        "characters · 7 books · 3 modes",
-                      )}
-                      <br />
-                      {t(
-                        "Узнай, чьи решения похожи на твои.",
-                        "Discover whose choices resemble yours.",
-                      )}
-                    </p>
-                    <button
-                      className="gold primary"
-                      onClick={() =>
-                        run ? go(finished ? "result" : "quiz") : modesView()
-                      }
-                    >
-                      {run
-                        ? finished
-                          ? t("Мой результат", "My result")
-                          : t("Продолжить", "Resume") +
-                            " · " +
-                            (run.pos + 1) +
-                            "/" +
-                            run.n
-                        : t("Начать исследование", "Begin the study")}{" "}
-                      <ArrowRight />
-                    </button>
-                  </div>
-                  <button className="down" onClick={modesView}>
-                    {t("Об исследовании", "About the study")}
-                    <ChevronDown />
+              <main className="narrow center">
+                <small>HOGWARTS 1.0</small>
+                <h2>{t("Архив результатов", "Results archive")}</h2>
+                {run ? (
+                  <button onClick={() => go(finished ? "result" : "quiz")}>
+                    {finished
+                      ? t("Мой результат", "My result")
+                      : t(
+                          "Продолжить сохранённое прохождение",
+                          "Resume saved session",
+                        )}
                   </button>
-                </div>
-                <section className="wrap center" id="modes">
-                  <small>01　 /　 THE MIRROR WITHIN</small>
-                  <h2>
-                    {t("Насколько глубоко заглянем?", "How deep will you go?")}
-                  </h2>
+                ) : (
                   <p>
                     {t(
-                      "Пять актов о доверии, власти и цене выбора. Отвечай так, как поступаешь в жизни. Знание сюжета не понадобится.",
-                      "Five acts about trust, power and the price of choice. Answer as you live. No plot knowledge required.",
+                      "В этом браузере нет сохранения 1.0.",
+                      "No 1.0 session in this browser.",
                     )}
                   </p>
-                  <div className="grid modes">
-                    {modes.map((x, i) => (
-                      <button
-                        key={x}
-                        aria-pressed={x === n}
-                        onClick={() => mode(x)}
-                      >
-                        <small>
-                          {i === 1
-                            ? t("Рекомендуем", "Recommended")
-                            : ["I", "", "III"][i]}
-                        </small>
-                        <h3>{["Express", "Full", "Deep"][i]}</h3>
-                        {x} {t("вопросов", "questions")} ·{" "}
-                        {["5–8", "15–25", "25–40"][i]} {t("мин", "min")}
-                      </button>
-                    ))}
-                  </div>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={canon}
-                      onChange={() => spoilers(!canon)}
-                    />
-                    {canon
-                      ? t(
-                          "Полный канон · есть спойлеры",
-                          "Full canon · spoilers",
-                        )
-                      : t(
-                          "Без спойлеров · включить полный канон",
-                          "Spoiler-free · enable full canon",
-                        )}
-                  </label>
-                  <button className="gold primary" onClick={start}>
-                    {t("Начать", "Start")}{" "}
-                    {["Express", "Full", "Deep"][modes.indexOf(n)]}
-                    <ArrowRight />
-                  </button>
-                </section>
-                <section className="wrap split">
-                  <Pic c={cast[0]} />
-                  <article>
-                    <small>
-                      02　 /　 {t("Пример портрета", "Example portrait")}
-                    </small>
-                    <h2>{cast[0].name[l]}</h2>
-                    <p>{cast[0].intro[l]}</p>
-                    <p>
-                      {t(
-                        "Сравни свой профиль по 32 шкалам, изучи близкие черты и различия. Все вычисления происходят в браузере.",
-                        "Compare 32 dimensions and explore similarities and differences. All scoring happens in your browser.",
-                      )}
-                    </p>
-                    <button onClick={() => go("method")}>
-                      {t("Как работает модель", "About the model")}{" "}
-                      <ArrowRight />
-                    </button>
-                  </article>
-                </section>
-                <footer>
-                  <button onClick={() => go("intro")}>
-                    <RotateCcw /> Intro
-                  </button>
-                  <span>
-                    {t(
-                      "Неофициальный фан-проект · Литературная интерпретация без диагностики",
-                      "Unofficial fan project · Literary interpretation only",
-                    )}
-                  </span>
-                  <button onClick={() => go("privacy")}>
-                    {t("Приватность", "Privacy")}
-                  </button>
-                </footer>
+                )}
               </main>
             ) : page === "quiz" && run ? (
               <Quiz key={run.pos} run={run} update={update} />
@@ -490,7 +362,6 @@ function App() {
                   run={run}
                   reset={() => {
                     go("home");
-                    setTimeout(modesView, 80);
                   }}
                 />
               </Suspense>

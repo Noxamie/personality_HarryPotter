@@ -46,7 +46,9 @@ try {
     old,
   );
   await p.reload();
-  await p.locator(".legacy").click();
+  await p.locator("footer button").first().click();
+  await p.locator(".archiveLink").click();
+  await p.locator("dialog button").last().click();
   await p.locator(".portrait").waitFor();
   assert((await p.locator(".portrait").innerText()).includes("1.0"));
   await p.goto(url);

@@ -647,7 +647,7 @@ export default function Report({
         </div>
         <Export top={top} arch={arch} />
         <div className="noPrint">
-          <button onClick={reset}>{t("Пройти заново", "Start again")}</button>
+          <button onClick={reset}>{t("Архив результатов", "Results archive")}</button>
           <button onClick={() => go("method")}>
             {t("Методология", "Method")}
           </button>

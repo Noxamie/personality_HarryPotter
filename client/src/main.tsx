@@ -13,8 +13,10 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { context, base, themes, play, acts, Pic } from "./shared";
-import { modes, cast, list } from "./model";
+import { modes, cast, compute } from "./model";
 import { Quiz, type Run } from "./Quiz";
+import { transfer, bankVersion } from "./session";
+import { sortHouse } from "./sorting";
 import Library from "./Library";
 import "@fontsource/cinzel/latin-500.css";
 import "@fontsource/cormorant-garamond/cyrillic-500.css";
@@ -32,15 +34,10 @@ function read() {
     return {};
   }
 }
-const legacy = (() => {
-  try {
-    return !!JSON.parse(localStorage.getItem("hogwarts.mirror.v1") || "{}").run;
-  } catch {
-    return false;
-  }
-})();
 const initial = read(),
   shared = /^#mirror=(\d{1,2})-(\d{1,4})$/.exec(location.hash);
+// In 2.0 either kind of run occupied the same slot.
+const oldSorting = initial.run?.n === 20;
 const particles = (
   <div className="sparks" aria-hidden>
     {Array.from({ length: 42 }, (_, i) => (
@@ -61,10 +58,34 @@ function App() {
     [theme, setTheme] = useState(initial.theme || 0),
     [canon, spoilers] = useState(!!initial.canon),
     [motion, animate] = useState(initial.motion ?? true),
-    [pref, prefer] = useState<number>(initial.pref || 0),
+    [mainPref, setMainPref] = useState<number>(
+      oldSorting ? 0 : initial.pref || 0,
+    ),
+    [hatPref, setHatPref] = useState<number>(
+      (oldSorting ? initial.pref : initial.ceremonyPref) || 0,
+    ),
+    [sorting, select] = useState<boolean>(oldSorting || !!initial.sorting),
+    [fresh, setFresh] = useState(false),
     [audio, sound] = useState(false),
     [menu, panel] = useState(""),
-    [run, save] = useState<Run | null>(initial.run || null),
+    [main, saveMain] = useState<Run | null>(
+      oldSorting ? null : initial.run || null,
+    ),
+    [ceremony, saveHat] = useState<Run | null>(
+      (oldSorting ? initial.run : initial.ceremony) || null,
+    ),
+    run = sorting ? ceremony : main,
+    save = sorting ? saveHat : saveMain,
+    pref = sorting ? hatPref : mainPref,
+    prefer = sorting ? setHatPref : setMainPref,
+    ceremonyHat = React.useMemo(
+      () =>
+        ceremony?.pos === 20 && ceremony.version === bankVersion
+          ? sortHouse(compute(20, ceremony.a), hatPref)
+          : undefined,
+      [ceremony, hatPref],
+    ),
+    archive = React.useRef<HTMLDialogElement>(null),
     [n, mode] = useState(60),
     [error, fail] = useState(false);
   const reduce =
@@ -74,16 +95,72 @@ function App() {
       ? "shared"
       : !initial.seen && !reduce
         ? "intro"
-        : initial.page || "home",
+        : run?.version === bankVersion &&
+            (initial.page === "quiz" || initial.page === "result")
+          ? run.pos === run.n
+            ? "result"
+            : "quiz"
+          : "home",
   );
   const t = (r: string, e: string) => (l ? e : r);
   const go = (s: string) => {
     panel("");
     setPage(s);
     scrollTo(0, 0);
-    if (location.hash) history.replaceState(null, "", location.pathname);
   };
-  const finished = run && run.pos === run.n;
+  // Only stable screens go into history. A completed quiz becomes its report.
+  const route =
+    page === "chapter"
+      ? "quiz"
+      : page === "sorting" || page === "reveal"
+        ? "result"
+        : page === "intro"
+          ? "home"
+          : page;
+  const previous = React.useRef<{ route: string; sorting: boolean } | null>(
+    null,
+  );
+  const popping = React.useRef(false);
+  useEffect(() => {
+    const state = { route, sorting };
+    const replace =
+      !previous.current ||
+      popping.current ||
+      (previous.current?.route === "quiz" && route === "result");
+    if (
+      route !== previous.current?.route ||
+      sorting !== previous.current?.sorting ||
+      popping.current
+    ) {
+      history[replace ? "replaceState" : "pushState"](
+        state,
+        "",
+        route === "shared" ? location.href : location.pathname,
+      );
+    }
+    previous.current = state;
+    popping.current = false;
+  }, [route, sorting]);
+  useEffect(() => {
+    function back(e: PopStateEvent) {
+      if (!e.state?.route) return;
+      const { route, sorting: wasSorting } = e.state;
+      const target = wasSorting ? ceremony : main;
+      const screen = ["quiz", "result", "few"].includes(route)
+        ? target?.version !== bankVersion
+          ? "home"
+          : target.pos === target.n
+            ? "result"
+            : "quiz"
+        : route;
+      if (screen === page && wasSorting === sorting) return;
+      popping.current = true;
+      select(wasSorting);
+      go(screen);
+    }
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, [page, main, ceremony, sorting]);
   useEffect(() => {
     document.documentElement.lang = l ? "en" : "ru";
     document.body.dataset.theme = theme;
@@ -96,8 +173,11 @@ function App() {
           theme,
           canon,
           motion,
-          run,
-          pref,
+          run: main,
+          pref: mainPref,
+          ceremony,
+          ceremonyPref: hatPref,
+          sorting,
           seen: true,
           page:
             page === "quiz" || page === "chapter"
@@ -110,7 +190,18 @@ function App() {
     } catch {
       fail(true);
     }
-  }, [page, l, theme, canon, motion, run, pref]);
+  }, [
+    page,
+    l,
+    theme,
+    canon,
+    motion,
+    main,
+    mainPref,
+    ceremony,
+    hatPref,
+    sorting,
+  ]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === "Escape") panel("");
@@ -171,29 +262,50 @@ function App() {
     </>
   );
   const start = (size = n) => {
+    const short = size === 20;
+    const existing = short ? ceremony : main;
     if (
-      run &&
+      existing &&
       !confirm(
-        t("Заменить сохранённое прохождение?", "Replace your saved session?"),
+        short
+          ? t("Заменить сохранённую церемонию?", "Replace your saved ceremony?")
+          : t(
+              "Заменить сохранённое основное исследование?",
+              "Replace your saved character study?",
+            ),
       )
     )
       return;
-    if (size === 20) go("quiz");
-    update(
-      {
-        n: size,
-        version: "2.0",
-        pos: 0,
-        a: {},
-        seed: Math.floor(Math.random() * 10000),
-      },
-      size !== 20,
-    );
+    const a = short || fresh ? {} : transfer(ceremony, size);
+    const reused = Object.keys(a).map(Number);
+    (short ? saveHat : saveMain)({
+      n: size,
+      version: bankVersion,
+      pos: 0,
+      a,
+      reused,
+      seed: Math.floor(Math.random() * 10000),
+    });
+    (short ? setHatPref : setMainPref)(0);
+    select(short);
+    setFresh(false);
+    go(short || reduce ? "quiz" : "chapter");
   };
+  function resume(short: boolean) {
+    const target = short ? ceremony : main;
+    if (target?.version !== bankVersion) return short ? start(20) : go("modes");
+    select(short);
+    go(target.pos === target.n ? "result" : "quiz");
+  }
   const modesView = () =>
     document
       .getElementById("modes")
       ?.scrollIntoView({ behavior: reduce ? "instant" : "smooth" });
+  const saved = main?.version === bankVersion ? main : null;
+  const ceremonySaved = ceremony?.version === bankVersion ? ceremony : null;
+  const counts = modes.map(
+    (size) => Object.keys(transfer(ceremony, size)).length,
+  );
   const opening = page === "intro",
     chapter = page === "chapter",
     reveal = page === "reveal";
@@ -293,8 +405,8 @@ function App() {
                           if (
                             confirm(
                               t(
-                                "Удалить ответы и настройки 2.0?",
-                                "Clear 2.0 answers and settings?",
+                                "Удалить ответы и настройки 2.0.1?",
+                                "Clear 2.0.1 answers and settings?",
                               ),
                             )
                           ) {
@@ -310,82 +422,143 @@ function App() {
                 </aside>
               </>
             )}
-            {page === "home" ? (
-              <main className="fade">
-                <div
-                  className="hero"
-                  onPointerMove={(e) => {
-                    if (!reduce && e.pointerType === "mouse")
-                      e.currentTarget.style.setProperty(
-                        "--shift",
-                        (e.clientX / innerWidth - 0.5) * 8 + "px",
-                      );
-                  }}
+            {page === "archive" ? (
+              <main className="narrow center fade">
+                <small>HOGWARTS · 2.0.1</small>
+                <h2>{t("Архив версий", "Version archive")}</h2>
+                <p>
+                  {t(
+                    "Здесь можно открыть результаты, сохранённые в этом браузере до обновления банка вопросов.",
+                    "Open results saved in this browser before the question bank was updated.",
+                  )}
+                </p>
+                <button onClick={() => go("home")}>
+                  {t("Вернуться на главную", "Return home")}
+                </button>
+                <hr />
+                <button
+                  className="archiveLink"
+                  onClick={() => archive.current?.showModal()}
                 >
-                  <div className="sky" />
-                  {particles}
-                  <div className="title">
-                    <h1>HOGWARTS</h1>
-                    <div className="subtitle">THE MIRROR WITHIN</div>
-                    <div className="rule">✦</div>
-                    <h2>
-                      {t(
-                        "Кто ты в мире Гарри Поттера?",
-                        "Who are you in Harry Potter’s world?",
-                      )}
-                    </h2>
-                    <p>
-                      {cast.length}{" "}
-                      {t(
-                        "героев · 7 книг · 4 режима",
-                        "characters · 7 books · 4 modes",
-                      )}
-                      <br />
-                      {t(
-                        "Твой персонаж и твой факультет",
-                        "Your character and your house",
-                      )}
-                    </p>
-                    <div className="actions">
-                      <button
-                        className="gold primary"
-                        onClick={() =>
-                          run ? go(finished ? "result" : "quiz") : modesView()
-                        }
-                      >
-                        {run
-                          ? finished
-                            ? t("Мой результат", "My result")
-                            : t("Продолжить", "Resume") +
-                              " · " +
-                              (run.pos + 1) +
-                              "/" +
-                              run.n
-                          : t("Начать исследование", "Begin the study")}{" "}
-                        <ArrowRight />
-                      </button>
-                      <button
-                        className="sortNow primary"
-                        onClick={() => start(20)}
-                      >
-                        {t("Пройти распределение", "Sorting Ceremony")}{" "}
-                        <ArrowRight />
-                      </button>
-                    </div>
-                    {legacy && (
-                      <a className="legacy" href={base + "v1/"}>
-                        {t(
-                          "Открыть сохранение 1.0 · для версии 2.0 начни заново",
-                          "Open 1.0 session · start fresh for 2.0",
-                        )}
-                      </a>
+                  {t("Архивная версия 1.0", "Archived version 1.0")}
+                </button>
+                <dialog ref={archive} aria-labelledby="warning">
+                  <p id="warning">
+                    {t(
+                      "Вы собираетесь открыть архивную версию HOGWARTS 1.0. Она использует устаревшие вопросы и модель расчёта. Рекомендуем актуальную версию",
+                      "You are about to open the archived HOGWARTS 1.0. It uses outdated questions and a previous scoring model. We recommend the current version.",
                     )}
-                  </div>
-                  <button className="down" onClick={modesView}>
-                    {t("Об исследовании", "About the study")}
-                    <ChevronDown />
+                  </p>
+                  <button
+                    className="gold"
+                    onClick={() => archive.current?.close()}
+                  >
+                    {t(
+                      "Остаться в актуальной версии",
+                      "Stay in the current version",
+                    )}
                   </button>
-                </div>
+                  <button
+                    onClick={() => {
+                      archive.current?.close();
+                      location.assign(base + "v1/" + (l ? "#en" : "#ru"));
+                    }}
+                  >
+                    {t("Открыть архивную версию", "Open archived version")}
+                  </button>
+                </dialog>
+              </main>
+            ) : page === "home" || page === "modes" ? (
+              <main className="fade">
+                {page === "home" && (
+                  <div
+                    className="hero"
+                    onPointerMove={(e) => {
+                      if (!reduce && e.pointerType === "mouse")
+                        e.currentTarget.style.setProperty(
+                          "--shift",
+                          (e.clientX / innerWidth - 0.5) * 8 + "px",
+                        );
+                    }}
+                  >
+                    <div className="sky" />
+                    {particles}
+                    <div className="title">
+                      <h1>HOGWARTS</h1>
+                      <div className="subtitle">THE MIRROR WITHIN</div>
+                      <div className="rule">✦</div>
+                      <div className="actions paths">
+                        <div>
+                          <h2>
+                            {t(
+                              "Кто ты из Гарри Поттера?",
+                              "Which Harry Potter character are you?",
+                            )}
+                          </h2>
+                          <p>
+                            {t(
+                              "Исследуй свою личность, найди сходство с 42 персонажами и узнай свой факультет.",
+                              "Explore your personality, compare it with 42 characters and discover your house.",
+                            )}
+                          </p>
+                          <button
+                            className="gold primary"
+                            onClick={() => resume(false)}
+                          >
+                            {saved
+                              ? saved.pos === saved.n
+                                ? t("Мой персонаж", "My character")
+                                : t("Продолжить", "Resume") +
+                                  " · " +
+                                  Object.keys(saved.a).length +
+                                  "/" +
+                                  saved.n
+                              : ceremonyHat?.ready
+                                ? t(
+                                    "Узнать своего персонажа",
+                                    "Discover your character",
+                                  )
+                                : t("Начать исследование", "Begin the study")}
+                            <ArrowRight />
+                          </button>
+                        </div>
+                        <div>
+                          <h2>
+                            {t(
+                              "Какой твой факультет?",
+                              "Which house is yours?",
+                            )}
+                          </h2>
+                          <p>
+                            {ceremonyHat?.ready
+                              ? t("Твой факультет", "Your house") +
+                                " · " +
+                                ceremonyHat.final.name[l]
+                              : t(
+                                  "Короткая церемония распределения. Всего 20 вопросов.",
+                                  "A short Sorting Ceremony. Just 20 questions.",
+                                )}
+                          </p>
+                          <button
+                            className="sortNow primary"
+                            onClick={() => resume(true)}
+                          >
+                            {ceremonySaved
+                              ? ceremonySaved.pos === 20
+                                ? t("Моя церемония", "My ceremony")
+                                : t("Продолжить церемонию", "Resume ceremony")
+                              : t("Пройти распределение", "Sorting Ceremony")}
+                            <ArrowRight />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <button className="down" onClick={modesView}>
+                      {t("Об исследовании", "About the study")}
+                      <ChevronDown />
+                    </button>
+                  </div>
+                )}
                 <section className="wrap center" id="modes">
                   <small>01　 /　 THE MIRROR WITHIN</small>
                   <h2>
@@ -397,6 +570,14 @@ function App() {
                       "Five acts about trust, power and the price of choice. Answer as you live. No plot knowledge required.",
                     )}
                   </p>
+                  {saved && (
+                    <button className="resume" onClick={() => resume(false)}>
+                      {saved.pos === saved.n
+                        ? t("Открыть мой результат", "Open my result")
+                        : t("Продолжить исследование", "Resume study")}{" "}
+                      · {Object.keys(saved.a).length}/{saved.n} →
+                    </button>
+                  )}
                   <div className="grid modes">
                     {modes.map((x, i) => (
                       <button
@@ -412,9 +593,31 @@ function App() {
                         <h3>{["Express", "Full", "Deep"][i]}</h3>
                         {x} {t("вопросов", "questions")} ·{" "}
                         {["5–8", "15–25", "25–40"][i]} {t("мин", "min")}
+                        {ceremonySaved?.pos === 20 && (
+                          <span className="carry">
+                            {t("Перенос", "Reused")} · {fresh ? 0 : counts[i]}
+                            <span>　</span>
+                            {t("Осталось", "Remaining")} ·{" "}
+                            {x - (fresh ? 0 : counts[i])}
+                          </span>
+                        )}
                       </button>
                     ))}
                   </div>
+                  {counts.some(Boolean) && (
+                    <label>
+                      <input
+                        className="fresh"
+                        type="checkbox"
+                        checked={fresh}
+                        onChange={() => setFresh(!fresh)}
+                      />
+                      {t(
+                        "Начать с нуля без ответов церемонии",
+                        "Start from scratch without ceremony answers",
+                      )}
+                    </label>
+                  )}
                   <label>
                     <input
                       type="checkbox"
@@ -458,6 +661,9 @@ function App() {
                   </article>
                 </section>
                 <footer>
+                  <button onClick={() => go("archive")}>
+                    {t("Архив версий", "Version archive")} · 2.0.1
+                  </button>
                   <button onClick={() => go("intro")}>
                     <RotateCcw /> Intro
                   </button>
@@ -478,10 +684,10 @@ function App() {
               <Suspense fallback={<section>HOGWARTS …</section>}>
                 <Report
                   run={run}
-                  reset={() => {
-                    go("home");
-                    setTimeout(modesView, 80);
-                  }}
+                  key={run.n}
+                  ceremonyHat={ceremonyHat}
+                  showCeremony={() => resume(true)}
+                  reset={() => (sorting ? start(20) : go("modes"))}
                 />
               </Suspense>
             ) : page === "few" && run ? (
@@ -518,7 +724,7 @@ function App() {
               </section>
             ) : (
               <Library
-                run={finished && run?.n !== 20 ? run : null}
+                run={saved?.pos === saved?.n ? saved : null}
                 key={page}
                 page={page}
               />

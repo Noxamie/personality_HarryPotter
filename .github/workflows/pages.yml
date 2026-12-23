@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test && npm run build
+      - run: node mirror.mjs --check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -1,7 +1,7 @@
 # HOGWARTS · The Mirror Within
-### A Journey of Choice · 2.0
+### A Journey of Choice · 2.0.1
 
-[![Академия у озера](docs/home.jpg)](https://noxamie.github.io/personality_HarryPotter/)
+[![Академия у озера](docs/201-home.jpg)](https://noxamie.github.io/personality_HarryPotter/)
 
 **[Начать путешествие](https://noxamie.github.io/personality_HarryPotter/)** · [Что изменилось](CHANGELOG.md) · [Аудит вопросов](COMPARATIVE_AUDIT.md) · [Справочник героев со спойлерами](CHARACTER_RESEARCH.md)
 
@@ -27,7 +27,7 @@ Sorting Ceremony | 20 | Только распределение, объясне�
 [Телефон](docs/mobile.jpg) · [Вопрос](docs/mobile-question.jpg) · [Факультет](docs/mobile-hat.jpg) · [Персонаж](docs/mobile-result.jpg)
 
 * Сохранение черновика и прогресса, возврат, пропуск, настройка спойлеров, звука и движения.
-* Пять интерьеров. [Слизерин](docs/room1.jpg) · [Гриффиндор](docs/room2.jpg) · [Когтевран](docs/room3.jpg) · [Пуффендуй](docs/room4.jpg) · [Классика](docs/home.jpg).
+* Пять интерьеров. [Слизерин](docs/room1.jpg) · [Гриффиндор](docs/room2.jpg) · [Когтевран](docs/room3.jpg) · [Пуффендуй](docs/room4.jpg) · [Классика](docs/201-home.jpg).
 * Архив с фильтрами, портретами и сопоставлением двух героев. Иллюстрации отделены от ссылок на официальные материалы.
 * Сравнение с личным профилем, объяснение совпадений и расхождений, радар, устойчивость, рейтинг и творческий прогноз магического пути.
 * Печать в PDF, TXT, 5 видов карточек PNG для Stories, Post и Square. Ссылка по желанию содержит номер персонажа и процент. Личные ответы в ней отсутствуют.
